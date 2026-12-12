@@ -1,6 +1,12 @@
-import {sections,rows,el,safeLink} from './cv.js';
+import {db,sections,rows,el,safeLink} from './cv.js';
 const main=document.querySelector('main'), nav=document.querySelector('nav');
-const results=await Promise.allSettled(sections.map(rows));
+// Serve the approved CV edition until the owner activates the editable database.
+const activation=await db.rpc('cv_is_live');
+const initialEdition=activation.error?.code==='PGRST202'
+  ? await fetch('cv-edition.json').then(response=>response.json()) : null;
+const results=await Promise.allSettled(sections.map(config=>
+  initialEdition ? initialEdition[config.id] || [] : rows(config)
+));
 sections.forEach((c,i)=>{
   const result=results[i];
   let block=document.getElementById(c.id);

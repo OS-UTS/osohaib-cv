@@ -1,0 +1,1084 @@
+{
+  "profile": [
+    {
+      "full_name": "Osama Sohaib",
+      "headline": "Associate Professor of Business Analytics, United Arab Emirates University",
+      "bio": "I teach business analytics, information systems, and computer science at undergraduate and postgraduate levels. My research examines digital transformation, business intelligence, decision-making, and applied machine learning, including the ethical and societal impacts of emerging technologies.",
+      "email": "osama.sohaib@uts.edu.au",
+      "location": "United Arab Emirates",
+      "website_url": "https://profiles.uts.edu.au/Osama.Sohaib",
+      "google_scholar_url": "https://scholar.google.com.au/citations?user=PB7c9SwAAAAJ&hl=en",
+      "linkedin_url": "https://www.linkedin.com/in/osamasohaib/"
+    }
+  ],
+  "education": [
+    {
+      "degree": "PhD",
+      "field": "Information Systems",
+      "institution": "University of Technology Sydney",
+      "end_year": 2015,
+      "sort_order": 1
+    },
+    {
+      "degree": "Graduate Certificate",
+      "field": "Applied Artificial Intelligence",
+      "institution": "Charles Sturt University",
+      "end_year": 2024,
+      "sort_order": 2
+    },
+    {
+      "degree": "Master of Science",
+      "field": "Computer Science / Software Engineering",
+      "institution": "Karachi Institute of Economics and Technology",
+      "end_year": 2010,
+      "sort_order": 3
+    },
+    {
+      "degree": "Postgraduate Diploma",
+      "field": "Information Management",
+      "institution": "Asian Institute of Technology",
+      "end_year": 2009,
+      "sort_order": 4
+    },
+    {
+      "degree": "Bachelor of Science",
+      "field": "Software Development",
+      "institution": "Hamdard University",
+      "end_year": 2005,
+      "sort_order": 5
+    }
+  ],
+  "employment": [
+    {
+      "title": "Associate Professor of Business Analytics",
+      "institution": "United Arab Emirates University",
+      "description": "August 2025 – present. School of Business.",
+      "is_current": 1,
+      "sort_order": 1
+    },
+    {
+      "title": "Associate Professor (Business Analytics / Information Systems)",
+      "institution": "American University of Ras al Khaimah",
+      "description": "August 2022 – August 2025. Full-time, School of Business.",
+      "is_current": 0,
+      "sort_order": 2
+    },
+    {
+      "title": "Adjunct/Visiting Fellow",
+      "institution": "University of Technology Sydney",
+      "description": "July 2022 – present as listed in the CV. School of Computer Science. Research supervision and collaboration on funded projects.",
+      "is_current": 1,
+      "sort_order": 3
+    },
+    {
+      "title": "Lecturer (equivalent to Assistant Professor)",
+      "institution": "University of Technology Sydney",
+      "description": "June 2016 – July 2022. Full-time, Faculty of Engineering and IT.",
+      "is_current": 0,
+      "sort_order": 4
+    },
+    {
+      "title": "Sessional Lecturer in Business Analytics",
+      "institution": "Macquarie University",
+      "description": "December 2021 – August 2022. Part-time, Department of Actuarial Studies and Business Analytics.",
+      "is_current": 0,
+      "sort_order": 5
+    },
+    {
+      "title": "Sessional Lecturer",
+      "institution": "University of New South Wales",
+      "description": "January 2022 – July 2022. Part-time, Faculty of Business.",
+      "is_current": 0,
+      "sort_order": 6
+    },
+    {
+      "title": "Sessional Lecturer",
+      "institution": "Victoria University, Sydney Campus",
+      "description": "January 2016 – June 2016. Part-time. Management Information Systems.",
+      "is_current": 0,
+      "sort_order": 7
+    },
+    {
+      "title": "Research Assistant",
+      "institution": "Australian Research Council funded project",
+      "description": "July 2013 – December 2013. Part-time. Housing data collection and reporting with University of Technology Sydney, Western Sydney, and Deakin University.",
+      "is_current": 0,
+      "sort_order": 8
+    },
+    {
+      "title": "Casual Academic Staff",
+      "institution": "University of Technology Sydney",
+      "description": "June 2012 – June 2016. Faculty of Engineering and IT.",
+      "is_current": 0,
+      "sort_order": 9
+    }
+  ],
+  "publications": [
+    {
+      "title": "The impact of group support on college student’s online business motivation: The uncertainty avoidance thinking as a moderating factor",
+      "authors": "Li, Lifu; Kang, Kyeong; Sohaib, Osama;",
+      "venue": "Business Perspectives and Research",
+      "publication_year": "2026"
+    },
+    {
+      "title": "Applying fuzzy logic to balanced scorecard for the performance evaluation of government e-services",
+      "authors": "Sohaib, Osama; Arman, Abdelfatah; Begum, Vazeerjan; Arshi, Tahseen;",
+      "venue": "Journal of Science and Technology Policy Management",
+      "publication_year": "2026"
+    },
+    {
+      "title": "An optimisation framework for audit decision-making based on deep convolutional neural networks and reinforcement learning",
+      "authors": "He, Bing; Jiang, Shan; Sohaib, Osama;",
+      "venue": "International Journal of Ad Hoc and Ubiquitous Computing",
+      "publication_year": "2026"
+    },
+    {
+      "title": "Explainable AI for Population Health Analytics: A Conceptual Framework for Multicultural Healthcare Decision Support Systems",
+      "authors": "Sohaib, Osama;",
+      "venue": "The 2026 WEI International Academic Conference Proceedings",
+      "publication_year": "2026"
+    },
+    {
+      "title": "Adaptive Early Warning for Tourism Demand Pressure Under Forecast Uncertainty",
+      "authors": "Sohaib, Osama;",
+      "venue": "Journal of Intelligent Decision Making and Information Science",
+      "publication_year": "2026"
+    },
+    {
+      "title": "Geographic recommender systems in e-commerce based on population",
+      "authors": "Shili, Mohamed; Sohaib, Osama;",
+      "venue": "PeerJ Computer Science",
+      "publication_year": "2025"
+    },
+    {
+      "title": "An express management system with graph recurrent neural network for estimated time of arrival",
+      "authors": "Su, Xiaozhi; Alatas, Bilal; Sohaib, Osama;",
+      "venue": "Journal of Organizational and End User Computing",
+      "publication_year": "2025"
+    },
+    {
+      "title": "Exploring AI-enabled green marketing and green intention: An integrated PLS-SEM and NCA approach",
+      "authors": "Sohaib, Osama; Alshemeili, Aamna; Bhatti, Tariq;",
+      "venue": "Cleaner and Responsible Consumption",
+      "publication_year": "2025"
+    },
+    {
+      "title": "Deriving technology-moderated environmental performance in the SMEs: a sustainable supply chain management perspective",
+      "authors": "Dahri, Abdul Samad; Rehman, Junaid; Namisango, Fatuma; Shaikh, Sadia; Sohaib, Osama;",
+      "venue": "Journal of information & knowledge management",
+      "publication_year": "2025"
+    },
+    {
+      "title": "Design of an evolutionary model for international trade settlement based on genetic algorithm and fuzzy neural network",
+      "authors": "Huang, Jiaqing; Liu, Yang; Tu, Miaomiao; Sohaib, Osama;",
+      "venue": "PLOS One",
+      "publication_year": "2025"
+    },
+    {
+      "title": "Enhancing trust in news media: A multimodality approach to detecting fake news with social constructs",
+      "authors": "Ali, Ishfaq; Asif, Muhammad; Sohaib, Osama; Savaşan, Ahmet; Aljuaid, Hanan;",
+      "venue": "PLOS One",
+      "publication_year": "2025"
+    },
+    {
+      "title": "RiskMamba: A Lightweight and Efficient Model for Enterprise Financial Risk Prediction with Multi-Scale Temporal Modeling",
+      "authors": "Gou, Renqing; Sohaib, Osama;",
+      "venue": "Journal of Organizational and End User Computing",
+      "publication_year": "2025"
+    },
+    {
+      "title": "Sustainable Optimization Design of Architectural Space Based on Visual Perception and Multi-Objective Decision Making",
+      "authors": "Ji, Qunjing; Cai, Yu; Sohaib, Osama;",
+      "venue": "Buildings",
+      "publication_year": "2025"
+    },
+    {
+      "title": "Exploring AI-enabled green marketing and green intention: An integrated PLS-SEM and NCA approach",
+      "authors": "Sohaib, O; Alshemeili, A; Bhatti, T;",
+      "venue": "Cleaner and Responsible Consumption",
+      "publication_year": "2025"
+    },
+    {
+      "title": "Exploring AI-enabled green marketing and green intention: An integrated PLS-SEM and NCA approach. Cleaner and Responsible Consumption, 17, 100269",
+      "authors": "Sohaib, O; Alshemeili, A; Bhatti, T;",
+      "venue": "",
+      "publication_year": "2025"
+    },
+    {
+      "title": "A study on sustainable design of traditional Tujia village architecture in southwest Hubei, China",
+      "authors": "Wang, Di; Wei, Xiaodong; Yan, Xiangqi; Sohaib, Osama;",
+      "venue": "Buildings",
+      "publication_year": "2024"
+    },
+    {
+      "title": "Psychological Profiling of Hackers via Machine Learning Towards Sustainable Cybersecurity",
+      "authors": "Hani, Umema; Sohaib, Osama; Khan, Khalid; Aleidi, Asma I; Islam, Noman;",
+      "venue": "Frontiers in Computer Science",
+      "publication_year": "2024"
+    },
+    {
+      "title": "Explaining Source of Information in Perceiving User Experience on Continuance Intention: An Augmented Reality Mobile Platform Perspective",
+      "authors": "Kabir, Zian Shah; Kang, Kyeong; Sohaib, Osama;",
+      "venue": "Available at SSRN 4783030",
+      "publication_year": "2024"
+    },
+    {
+      "title": "Towards a Sustainable Digital Ecosystem: Exploring New Frontiers in Information Systems",
+      "authors": "Sohaib, Osama;",
+      "venue": "Sustainability",
+      "publication_year": "2024"
+    },
+    {
+      "title": "Impact of cultural diversity on employee performance: A study of expatriates",
+      "authors": "Arman, Abdelfatah; Sohaib, Osama; Begum, Vazeerjan; Alkharman, Aaesha Aaesha;",
+      "venue": "International Journal of Service Science, Management, Engineering, and Technology",
+      "publication_year": "2024"
+    },
+    {
+      "title": "Enhancing physical education: A dynamic fuzzy neural network-based information processing system design",
+      "authors": "Zhang, Qingchao; Sohaib, Osama;",
+      "venue": "IEEE Access",
+      "publication_year": "2024"
+    },
+    {
+      "title": "Efficient context-aware computing: a systematic model for dynamic working memory updates in context-aware computing",
+      "authors": "Ali, Mumtaz; Arshad, Muhammad; Uddin, Ijaz; Binsawad, Muhammad; Sawad, Abdullah Bin; Sohaib, Osama;",
+      "venue": "PeerJ Computer Science",
+      "publication_year": "2024"
+    },
+    {
+      "title": "Agent-based modelling of individual absorptive capacity for effective knowledge transfer",
+      "authors": "Dolmark, Thomas; Sohaib, Osama; Beydoun, Ghassan; Taghikhah, Firouzeh;",
+      "venue": "Journal of Ambient Intelligence and Humanized Computing",
+      "publication_year": "2024"
+    },
+    {
+      "title": "Prediction of the compressive strength of sustainable concrete produced with powder glass using standalone and stack machine learning methods",
+      "authors": "Nassar, Roz-Ud-Din; Sohaib, Osama;",
+      "venue": "Asian Conference on Intelligent Information and Database Systems",
+      "publication_year": "2024"
+    },
+    {
+      "title": "Perceived Subjective Norms Influence Continuance Intention in Augmented Reality Platforms: A User Experience Study",
+      "authors": "Kabir, Zian Shah; Kang, Kyeong; Sohaib, Osama;",
+      "venue": "AMCIS 2024",
+      "publication_year": "2024"
+    },
+    {
+      "title": "Consumer sentiment analysis and product improvement strategy based on improved GCN model",
+      "authors": "Xu, Ming; Peng, Chen; Hou, Yueyue; Xiao, Yating; Sohaib, Osama;",
+      "venue": "Journal of Organizational and End User Computing",
+      "publication_year": "2024"
+    },
+    {
+      "title": "You only look once version 5 and deep simple online and real-time tracking algorithms for real-time customer behavior tracking and retail optimization",
+      "authors": "Shili, Mohamed; Sohaib, Osama; Hammedi, Salah;",
+      "venue": "Algorithms",
+      "publication_year": "2024"
+    },
+    {
+      "title": "Organizational Change Impact on Remote Work: Enhancing Engagement and Performance.",
+      "authors": "Arma, Abdelfatah; Sohaib, Osama; Kemp, Lindsey; Alzaabi, Fatema;",
+      "venue": "Change Management: An International Journal",
+      "publication_year": "2024"
+    },
+    {
+      "title": "The Impact of Personal Data Collection on Consumer Autonomy: A Study in the UAE",
+      "authors": "Sohaib, Osama; Arman, Abdelfatah; Begum, Vazeerjan; Bhatti, Tariq;",
+      "venue": "International Conference on Business Management, Entrepreneurship and Sustainable Circular Economy",
+      "publication_year": "2024"
+    },
+    {
+      "title": "Enhancing E-Commerce Recommendation Systems with Sentiment Analysis",
+      "authors": "Shili, Mohamed; Chniti, Haythem; Sohaib, Osama; Aleidi, Asma;",
+      "venue": "International Conference on Business Management, Entrepreneurship and Sustainable Circular Economy",
+      "publication_year": "2024"
+    },
+    {
+      "title": "Predicting the Impact of Psychological Strain on Turnover Intentions of Early Career Academics: A SEM-based Machine-Learning-Assisted Study",
+      "authors": "Arman, A; Arshi, T; Begum, Vazeerjan; Sohaib, Osama;",
+      "venue": "Global Conference on Business and Social Sciences Proceeding",
+      "publication_year": "2024"
+    },
+    {
+      "title": "Investigating factors affecting Chinese tertiary students’ online-startup motivation based on the COM-B behaviour changing theory",
+      "authors": "Li, Lifu; Kang, Kyeong; Sohaib, Osama;",
+      "venue": "Journal of Entrepreneurship in Emerging Economies",
+      "publication_year": "2023"
+    },
+    {
+      "title": "Towards the knowledge-smart professional service firms: How high-performance work systems support the transformation",
+      "authors": "Rehman, Junaid; Hawryszkiewycz, Igor; Sohaib, Osama; Namisango, Fatuma; Dahri, Abdul Samad;",
+      "venue": "Journal of the Knowledge Economy",
+      "publication_year": "2023"
+    },
+    {
+      "title": "How professional service firms derive triple value bottomline: an IC perspective",
+      "authors": "Rehman, Junaid; Hawryszkiewycz, Igor; Sohaib, Osama; Namisango, Fatuma; Dahri, Abdul Samad;",
+      "venue": "Journal of information & knowledge management",
+      "publication_year": "2023"
+    },
+    {
+      "title": "Graduates’ intention to develop live commerce: The educa tional background perspective using multi-group analysis",
+      "authors": "Kang, Kyeong; Li, Lifu; Sohaib, Osama;",
+      "venue": "Entrepreneurial Business and Economics Review",
+      "publication_year": "2023"
+    },
+    {
+      "title": "Analysing younger online viewers’ motivation to watch video game live streaming through a positive perspective",
+      "authors": "Li, Lifu; Kang, Kyeong; Sohaib, Osama;",
+      "venue": "Journal of Economic Analysis",
+      "publication_year": "2023"
+    },
+    {
+      "title": "Key factors for a creative environment in Saudi Arabian higher education institutions",
+      "authors": "Qahl, Mamdouh; Sohaib, Osama;",
+      "venue": "Journal of Information Technology Education: Innovations in Practice",
+      "publication_year": "2023"
+    },
+    {
+      "title": "The role of dynamic cloud capability in improving SME’s strategic agility and resource flexibility: An empirical study",
+      "authors": "Uddin, Aleem; Cetindamar, Dilek; Hawryszkiewycz, Igor; Sohaib, Osama;",
+      "venue": "Sustainability",
+      "publication_year": "2023"
+    },
+    {
+      "title": "Social media analysis to enhance sustainable knowledge management: A concise literature review",
+      "authors": "Alghamdi, Ahmad M; Pileggi, Salvatore Flavio; Sohaib, Osama;",
+      "venue": "Sustainability",
+      "publication_year": "2023"
+    },
+    {
+      "title": "Seamless transformation from use case to sequence diagrams",
+      "authors": "Alyami, Abdulrahman; Pileggi, Salvatore Flavio; Sohaib, Osama; Hawryszkiewycz, Igor;",
+      "venue": "PeerJ Computer Science",
+      "publication_year": "2023"
+    },
+    {
+      "title": "Attitudes and usage intentions towards artificial intelligence (AI) assistants in e-commerce: A mixed-methods investigation",
+      "authors": "Alnefaie, Ahlam; Kang, Kyeong; Sohaib, Osama;",
+      "venue": "Available at SSRN 4657676",
+      "publication_year": "2023"
+    },
+    {
+      "title": "An Analysis of Cultural Content on Short Video Platforms: Cultural Protection Perspective",
+      "authors": "Kang, Lifu Li Kyeong; Sohaib, Osama;",
+      "venue": "E-Business and Telecommunications. ICETE 2021. Communications in Computer and Information Science",
+      "publication_year": "2023"
+    },
+    {
+      "title": "Social Media Analysis to Enhance Sustainable Knowledge Management: A Concise Literature Review. Sustainability 2023, 15, 9957",
+      "authors": "Alghamdi, AM; Pileggi, SF; Sohaib, O;",
+      "venue": "",
+      "publication_year": "2023"
+    },
+    {
+      "title": "Social media analysis to enhance sustainable knowledge management: A concise literature review. Sustainability, 15 (13), 9957",
+      "authors": "Alghamdi, AM; Pileggi, SF; Sohaib, O;",
+      "venue": "",
+      "publication_year": "2023"
+    },
+    {
+      "title": "Developing and evaluating cybersecurity competencies for students in computing programs",
+      "authors": "Alammari, Abdullah; Sohaib, Osama; Younes, Sayed;",
+      "venue": "PeerJ Computer Science",
+      "publication_year": "2022"
+    },
+    {
+      "title": "The co-construct/Co-evolving process between organization’s absorptive capacity and enterprise system practice under changing context: The case of ERP practice",
+      "authors": "Wu, Kai; Beydoun, Ghassan; Sohaib, Osama; Gill, Asif;",
+      "venue": "Information Systems Frontiers",
+      "publication_year": "2022"
+    },
+    {
+      "title": "People’s expectations and experiences of big data collection in the Saudi context",
+      "authors": "Binsawad, Muhammad; Abbasi, Ghazanfar Ali; Sohaib, Osama;",
+      "venue": "PeerJ Computer Science",
+      "publication_year": "2022"
+    },
+    {
+      "title": "The effect of technology readiness on individual absorptive capacity toward learning behavior in Australian universities",
+      "authors": "Dolmark, Thomas; Sohaib, Osama; Beydoun, Ghassan; Wu, Kai; Taghikhah, Firouzeh;",
+      "venue": "Journal of Global Information Management",
+      "publication_year": "2022"
+    },
+    {
+      "title": "The Relationship between Online Data Collection and Consumer Autonomy",
+      "authors": "Sohaib, O; Olszak, C;",
+      "venue": "Proceedings of the 54th Hawaii International Conference on System Sciences",
+      "publication_year": "2021"
+    },
+    {
+      "title": "The effect of individual’s technological belief and usage on their absorptive capacity towards their learning behaviour in learning environment",
+      "authors": "Dolmark, Thomas; Sohaib, Osama; Beydoun, Ghassan; Wu, Kai;",
+      "venue": "Sustainability",
+      "publication_year": "2021"
+    },
+    {
+      "title": "Technology readiness and cryptocurrency adoption: PLS-SEM and deep learning neural network analysis",
+      "authors": "Alharbi, Abdullah; Sohaib, Osama;",
+      "venue": "IEEE access",
+      "publication_year": "2021"
+    },
+    {
+      "title": "Social networking services and social trust in social commerce: A PLS-SEM approach",
+      "authors": "Sohaib, Osama;",
+      "venue": "Journal of Global Information Management",
+      "publication_year": "2021"
+    },
+    {
+      "title": "Deriving intellectual capital bottom-line in professional service firms: A high performance work practices perspective",
+      "authors": "Rehman, Junaid; Hawryszkiewycz, Igor; Sohaib, Osama; Namisango, Fatuma;",
+      "venue": "International Journal of Knowledge Management (IJKM)",
+      "publication_year": "2021"
+    },
+    {
+      "title": "Secure and dynamic access control for the Internet of Things (IoT) based traffic system",
+      "authors": "Aftab, Muhammad Umar; Oluwasanmi, Ariyo; Alharbi, Abdullah; Sohaib, Osama; Nie, Xuyun; Qin, Zhiguang; Ngo, Son Tung;",
+      "venue": "PeerJ Computer Science",
+      "publication_year": "2021"
+    },
+    {
+      "title": "An analysis of cultural content on short video platforms: Cultural protection perspective",
+      "authors": "Li, Lifu; Kang, Kyeong; Sohaib, Osama;",
+      "venue": "International Conference on E-Business and Telecommunications",
+      "publication_year": "2021"
+    },
+    {
+      "title": "Uncertainty avoidance and consumer cognitive innovativeness in e-commerce",
+      "authors": "Sohaib, Osama; Kang, Kyeong; Miliszewska, Iwona;",
+      "venue": "Research Anthology on E-Commerce Adoption, Models, and Applications for Modern Business",
+      "publication_year": "2021"
+    },
+    {
+      "title": "Cloud marginal resource allocation: a decision support model",
+      "authors": "Hussain, Walayat; Sohaib, Osama; Naderpour, Mohsen; Gao, Honghao;",
+      "venue": "Mobile Networks and Applications",
+      "publication_year": "2020"
+    },
+    {
+      "title": "A PLS-SEM Neural Network Approach for Understanding Cryptocurrency Adoption",
+      "authors": "Sohaib, Osama; Hussain, Walayat; Asif, Muhammad; Ahmad, Muhammad; Mazzara, Manuel;",
+      "venue": "IEEE Access",
+      "publication_year": "2020"
+    },
+    {
+      "title": "Developing intellectual capital in professional service firms using high performance work practices as toolkit",
+      "authors": "Rehman, Junaid; Hawryszkiewycz, Igor; Sohaib, Osama; Soomro, Altaf;",
+      "venue": "Hawaii International Conference on System Sciences",
+      "publication_year": "2020"
+    },
+    {
+      "title": "Building a knowledge-based competitive advantage in service firms: Role of high-performance work systems",
+      "authors": "Shaikh, JR; Hawryszkiewycz, Igor; Sohaib, Osama; Namisango, Fatuma;",
+      "venue": "21st European Conference on Knowledge Management (ECKM) 2020",
+      "publication_year": "2020"
+    },
+    {
+      "title": "Intellectual Capital Creates Value for the Organization: What About Other Stakeholders?",
+      "authors": "Rehman, JUNAID; Hawryszkiewycz, Igor; Sohaib, OSAMA; Namisango, FATUMA;",
+      "venue": "16th International Conference on Knowledge Management",
+      "publication_year": "2020"
+    },
+    {
+      "title": "Methodological investigation for enhancing the usability of university websites",
+      "authors": "Manzoor, Mirfa; Hussain, Walayat; Sohaib, Osama; Hussain, Farookh Khadeer; Alkhalaf, Salem;",
+      "venue": "Journal of Ambient Intelligence and Humanized Computing",
+      "publication_year": "2019"
+    },
+    {
+      "title": "Factors impacting technology business incubator performance",
+      "authors": "Binsawad, Muhammad; Sohaib, Osama; Hawryszkiewycz, Igor;",
+      "venue": "International Journal of Innovation Management",
+      "publication_year": "2019"
+    },
+    {
+      "title": "Integrating design thinking into extreme programming",
+      "authors": "Sohaib, Osama; Solanki, Hiralkumari; Dhaliwa, Navkiran; Hussain, Walayat; Asif, Muhammad;",
+      "venue": "Journal of Ambient Intelligence and Humanized Computing",
+      "publication_year": "2019"
+    },
+    {
+      "title": "Knowledge sharing practices, intellectual capital and organizational performance",
+      "authors": "Attar, MMO; Kang, KS; Sohaib, Osama;",
+      "venue": "52nd Hawaii International Conference on System Sciences",
+      "publication_year": "2019"
+    },
+    {
+      "title": "Three dimensional point cloud compression and decompression using polynomials of degree one",
+      "authors": "Imdad, Ulfat; Asif, Muhammad; Ahmad, Mirza Tahir; Sohaib, Osama; Hanif, Muhammad Kashif; Chaudary, Muhammad Hasanain;",
+      "venue": "Symmetry",
+      "publication_year": "2019"
+    },
+    {
+      "title": "Applying systems thinking to flood disaster management for a sustainable development",
+      "authors": "Rehman, Junaid; Sohaib, Osama; Asif, Mohammad; Pradhan, Biswajeet;",
+      "venue": "International journal of disaster risk reduction",
+      "publication_year": "2019"
+    },
+    {
+      "title": "Uncertainty avoidance and consumer cognitive innovativeness in e-commerce",
+      "authors": "Sohaib, Osama; Kang, Kyeong; Miliszewska, Iwona;",
+      "venue": "Journal of Global Information Management",
+      "publication_year": "2019"
+    },
+    {
+      "title": "Cloud computing model selection for e-commerce enterprises using a new 2-tuple fuzzy linguistic decision-making method",
+      "authors": "Sohaib, Osama; Naderpour, Mohsen; Hussain, Walayat; Martinez, Luis;",
+      "venue": "Computers & Industrial Engineering",
+      "publication_year": "2019"
+    },
+    {
+      "title": "Application of data science for controlling energy crises: a case study of Pakistan",
+      "authors": "Ullah, Saif; Asif, Muhammad; Ahmad, Shahbaz; Imdad, Ulfat; Sohaib, Osama;",
+      "venue": "Proceedings of the 2019 8th International Conference on Software and Computer Applications",
+      "publication_year": "2019"
+    },
+    {
+      "title": "Analysing cloud QoS prediction approaches and its control parameters: considering overall accuracy and freshness of a dataset",
+      "authors": "Hussain, Walayat; Sohaib, Osama;",
+      "venue": "IEEE Access",
+      "publication_year": "2019"
+    },
+    {
+      "title": "Rethinking intellectual capital in professional service firms: A triple Bottom-line perspective on Value-creation",
+      "authors": "Shaikh, JR; Hawryszkiewycz, Igor; Sohaib, Osama; Namisango, Fatuma;",
+      "venue": "30th Australasian Conference on Information Systems (ACIS2019)",
+      "publication_year": "2019"
+    },
+    {
+      "title": "The Effect of Technology Readiness on Individual Absorptive Capacity for Knowledge Transfer",
+      "authors": "Dolmark, T; Sohaib, O; Beydoun, G.;",
+      "venue": "Information Systems Development: Information Systems",
+      "publication_year": "2019"
+    },
+    {
+      "title": "Deriving High Performance Knowledge Sharing Culture (HPKSC): A Firm Performance & Innovation Capabilities Perspective.",
+      "authors": "Rehman, Junaid; Hawryszkiewycz, Igor; Sohaib, Osama;",
+      "venue": "PACIS",
+      "publication_year": "2018"
+    },
+    {
+      "title": "SaaS E-commerce platforms Web accessibility evaluation",
+      "authors": "Sohaib, Osama; Naderpour, Mohsen; Hussain, Walayat;",
+      "venue": "2018 IEEE International Conference on Fuzzy Systems (FUZZ-IEEE)",
+      "publication_year": "2018"
+    },
+    {
+      "title": "Individual creativity towards technology business incubator performance",
+      "authors": "Binsawad, Muhammad; Sohaib, Osama; Hawryszkiewycz, Igor; Aleidi, Asma;",
+      "venue": "",
+      "publication_year": "2018"
+    },
+    {
+      "title": "The impact of knowledge creation on organizational resilience towards organizational performance",
+      "authors": "Alharthy, Ali; Sohaib, Osama; Hawryszkiewycz, Igor;",
+      "venue": "27TH INTERNATIONAL CONFERENCE ON INFORMATION SYSTEMS DEVELOPMENT (ISD2018 LUND, SWEDEN)",
+      "publication_year": "2018"
+    },
+    {
+      "title": "Knowledge Sharing Culture, Intellectual Capital and Organisational Performance",
+      "authors": "Attar, Mujid; Kang, Kyeong; Sohaib, Osama;",
+      "venue": "PACIS",
+      "publication_year": "2018"
+    },
+    {
+      "title": "Gender-based iTrust in e-commerce: The moderating role of cognitive innovativeness",
+      "authors": "Sohaib, Osama; Kang, Kyeong; Nurunnabi, Mohammad;",
+      "venue": "Sustainability",
+      "publication_year": "2018"
+    },
+    {
+      "title": "The role of knowledge creation process in enhancing organizational resilience and performance",
+      "authors": "Alharthy, Ali;",
+      "venue": "",
+      "publication_year": "2018"
+    },
+    {
+      "title": "The influence of organisational culture and knowledge environment on organisational success in Saudi Arabia's IT firms",
+      "authors": "Attar, Mujid Marwan; Sohaib, O;",
+      "venue": "",
+      "publication_year": "2018"
+    },
+    {
+      "title": "E-commerce web accessibility for people with disabilities",
+      "authors": "Sohaib, Osama; Kang, Kyeong;",
+      "venue": "Complexity in Information Systems Development: Proceedings of the 25th International Conference on Information Systems Development",
+      "publication_year": "2017"
+    },
+    {
+      "title": "Decision making on adoption of cloud computing in e-commerce using fuzzy TOPSIS",
+      "authors": "Sohaib, Osama; Naderpour, Mohsen;",
+      "venue": "2017 IEEE international conference on fuzzy systems (FUZZ-IEEE)",
+      "publication_year": "2017"
+    },
+    {
+      "title": "Knowledge-sharing in technology business incubator",
+      "authors": "Binsawad, Muhammad; Sohaib, Osama; Hawryszkiewycz, Igor;",
+      "venue": "In Paspallis, N., Raspopoulos, M. Barry, M. Lang, H. Linger, & C. Schneider (Eds.), Information Systems Development: Advances in Methods, Tools and Management (ISD2017 Proceedings).",
+      "publication_year": "2017"
+    },
+    {
+      "title": "Online shopping: Consumer itrust and influencing factors at the individual level",
+      "authors": "Sohaib, Osama; Kang, Kyeong;",
+      "venue": "Advances in Business and Management",
+      "publication_year": "2017"
+    },
+    {
+      "title": "E-Commerce Web Accessibility for People with Disabilities BT-Complexity in Information Systems Development (J. Goluchowski, M. Pankowska, H. Linger, C. Barry, M. Lang, & C. Schneider, eds.). Cham: Springer International Publishing",
+      "authors": "Sohaib, O; Kang, K;",
+      "venue": "Cham: Springer International Publishing",
+      "publication_year": "2017"
+    },
+    {
+      "title": "Individualists vs. Collectivists in B2C E-Business Purchase Intention",
+      "authors": "Kang, Kyeong; Sohaib, Osama;",
+      "venue": "Journal of Internet and e-Business Studies",
+      "publication_year": "2016"
+    },
+    {
+      "title": "Impact factors for business system success",
+      "authors": "Alattas, Mohammed; Kang, Kyeong; Sohaib, Osama;",
+      "venue": "PACIS 2016 Proceedings",
+      "publication_year": "2016"
+    },
+    {
+      "title": "Citizens Engagement in E-Participation on Egovernemnt Websites through SWAT Model: a Case of Saudi Arabia.",
+      "authors": "Alharbi, Abdullah; Kang, Kyeong; Sohaib, Osama;",
+      "venue": "PACIS",
+      "publication_year": "2016"
+    },
+    {
+      "title": "Assessing Web Content Accessibility of E-Commerce Websites for People with Disabilities",
+      "authors": "Sohaib, Osama; Kang, Kyeong;",
+      "venue": "International Conference on Information Systems Development (ISD)",
+      "publication_year": "2016"
+    },
+    {
+      "title": "Enhancing innovative capability and sustainability of Saudi firms",
+      "authors": "Othman, Fahad Assad Al; Sohaib, Osama;",
+      "venue": "Sustainability",
+      "publication_year": "2016"
+    },
+    {
+      "title": "Enhancing innovative capability and sustainability of Saudi firms",
+      "authors": "Al. Othman, Fahad Assad; Sohaib, Osama;",
+      "venue": "Sustainability",
+      "publication_year": "2016"
+    },
+    {
+      "title": "Individualistic-collectivistic impact on itrust towards purchase intention in B2C E-business",
+      "authors": "Kang, Kyeong; Sohaib, Osama;",
+      "venue": "Journal of Internet and eBusiness Studies",
+      "publication_year": "2016"
+    },
+    {
+      "title": "Individual Level Culture Influence on Online Consumer iTrust Aspects Towards Purchase Intention Across Cultures: A S-O-R Model",
+      "authors": "Sohaib, Osama; Kang, Kyeong;",
+      "venue": "International Journal of Electronic Business",
+      "publication_year": "2015"
+    },
+    {
+      "title": "Individual Level Culture Effects on Multi-Perspective iTrust in B2C E-commerce",
+      "authors": "Sohaib, Osama; Kang, Kyeong;",
+      "venue": "Australasian Conference on Information Systems 2015",
+      "publication_year": "2015"
+    },
+    {
+      "title": "A study of individual consumer level culture in B2C e-commerce through a multi-perspective itrust model",
+      "authors": "Sohaib, Osama;",
+      "venue": "",
+      "publication_year": "2015"
+    },
+    {
+      "title": "Internet of Things (IoT) in E-Commerce for People with Disabilities",
+      "authors": "sohaib, osama; kyeong, kang;",
+      "venue": "The 15th International Conference on Electronic Business",
+      "publication_year": "2015"
+    },
+    {
+      "title": "THE IMPACT OF RELIGIOSITY ON INTERPERSONAL TRUST IN B2C CONTEXT: A CROSS-CULTURE ANALYSIS",
+      "authors": "Sohaib, Osama; Kang, Kyeong;",
+      "venue": "18th Pacific Asia Conference on Information Systems (PACIS 2014)",
+      "publication_year": "2014"
+    },
+    {
+      "title": "The influence of culture on iTrust aspects in B2C E-business",
+      "authors": "Sohaib, Osama; Kang, Kyeong;",
+      "venue": "Proceedings of the 24th International Business Information Management Association Conference-Crafting Global Competitive Economies: 2020 Vision Strategic Planning and Smart Implementation",
+      "publication_year": "2014"
+    },
+    {
+      "title": "Cultural Aspects of Business‐to‐Consumer (B2C) E‐commerce: Acomparative Analysis of Pakistan and Australia",
+      "authors": "Sohaib, Osama; Kang, Kyeong;",
+      "venue": "The Electronic Journal of Information Systems in Developing Countries",
+      "publication_year": "2014"
+    },
+    {
+      "title": "The Importance of Web Accessibility in Business to-Consumer (B2C) Websites",
+      "authors": "Sohaib, Osama; Kang, Kyeong;",
+      "venue": "22nd Australasian Software Engineering Conference",
+      "publication_year": "2013"
+    },
+    {
+      "title": "Usability and cultural issues in global e-commerce",
+      "authors": "Sohaib, Osama;",
+      "venue": "Journal of engineering and technology management",
+      "publication_year": "2012"
+    },
+    {
+      "title": "Geographical information system based model of land suitability for good yield of rice in Prachuap Khiri Khan Province, Thailand",
+      "authors": "Hussain, WALAYAT; Sohaib, OSAMA; Ahmed, AFTAB; Khan, Muhammad Qasim;",
+      "venue": "Science, Technology and Development",
+      "publication_year": "2012"
+    },
+    {
+      "title": "Exploring the Relationship between Web Usability and the Web Accessibility Guidelines: unpublished",
+      "authors": "Sohaib, O; Hussain, W; Ismaili, I; Bukhari, A;",
+      "venue": "",
+      "publication_year": "2012"
+    },
+    {
+      "title": "The role of technology, human and social networks in serviceable cross-cultural B2C websites",
+      "authors": "Sohaib, O; Kang, K;",
+      "venue": "19th International Business Information Management Conference (IBIMA), Barcelona, Italy",
+      "publication_year": "2012"
+    },
+    {
+      "title": "The effect of technology, human and social networks in serviceable cross-culture business to-consumer (B2C) websites",
+      "authors": "Sohaib, Osama; Kang, Kyeong;",
+      "venue": "Journal of Internet and e-Business Studies",
+      "publication_year": "2012"
+    },
+    {
+      "title": "Exploring the relationship between web usability and the web accessibility guidelines",
+      "authors": "Sohaib, O; Hussain, W; Ismaili, IA; Bukhari, AHS;",
+      "venue": "Sindh University Research Journal-SURJ (Science Series)",
+      "publication_year": "2012"
+    },
+    {
+      "title": "Improving web page readability by plain language",
+      "authors": "Hussain, Walayat; Sohaib, Osama; Ali, Arif;",
+      "venue": "arXiv preprint arXiv:1106.1583",
+      "publication_year": "2011"
+    },
+    {
+      "title": "User Experience (UX) and the web accessibility standards",
+      "authors": "Sohaib, Osama; Hussain, Walayat; Badini, M Khalid;",
+      "venue": "International Journal of Computer Science Issues",
+      "publication_year": "2011"
+    },
+    {
+      "title": "Incorporating Discount Usability in Extreme Programming",
+      "authors": "Sohaib, Osama; Khan, Khalid;",
+      "venue": "International Journal of Software Engineering and Its Applications",
+      "publication_year": "2011"
+    },
+    {
+      "title": "Web Readability Factors Affecting Users of All Ages",
+      "authors": "Hussain, W., Sohaib, O., Ahmed, A. & Khan, M.Q;",
+      "venue": "Australian Journal of Basic and Applied Sciences",
+      "publication_year": "2011"
+    },
+    {
+      "title": "An agent based architecture for cognitive spectrum management",
+      "authors": "Ahmed, Atiq; Mubashir Hassan, M; Sohaib, Osama; Hussain, Walayat; Qasim Khan, M;",
+      "venue": "Australian Journal of Basic and Applied Sciences",
+      "publication_year": "2011"
+    },
+    {
+      "title": "Comparative study of WCAG 2.0, IBM Web 5.1 and Section 508-1194.22 for Lower-Literate Web-Users to enhance Content Usability",
+      "authors": "Hussain, Walayat; Sohaib, Osama; Ahmed, Atiq; Khattak, Bilal Shams;",
+      "venue": "Future Information Technology",
+      "publication_year": "2011"
+    },
+    {
+      "title": "EDUCATIONAL DECISION SUPPORT SYSTEM",
+      "authors": "Sohaib, Osama; Hussain, Walayat; Khan, Muhammad Qasim; Basit, Abdul;",
+      "venue": "Journal of Applied and Emerging Sciences",
+      "publication_year": "2011"
+    },
+    {
+      "title": "Integrating usability engineering and agile software development: A literature review",
+      "authors": "Sohaib, Osama; Khan, Khalid;",
+      "venue": "2010 international conference on Computer design and applications",
+      "publication_year": "2010"
+    },
+    {
+      "title": "The Role of Software Quality in Agile Software Development Methodologies",
+      "authors": "Sohaib, Osama; Khan, Khalid;",
+      "venue": "TECHNOLOGY FORCES (Technol. forces): Journal of Engineering and Sciences",
+      "publication_year": "2010"
+    },
+    {
+      "title": "Integrating usability engineering and agile software development: a literature review, paper presented to Computer design and applications (ICCDA)",
+      "authors": "Sohaib, O; Khan, K;",
+      "venue": "2010 International Conference",
+      "publication_year": "2010"
+    }
+  ],
+  "research": [
+    {
+      "title": "Business information systems",
+      "description": "E-commerce and digital business, information architecture, digital privacy and trust."
+    },
+    {
+      "title": "Digital transformation",
+      "description": "Enterprise architecture, business process management and digital strategy."
+    },
+    {
+      "title": "Business intelligence",
+      "description": "Business analytics, visual analytics and big data applications."
+    },
+    {
+      "title": "Decision-making systems",
+      "description": "Multi-criteria decision-making, fuzzy logic and decision support."
+    },
+    {
+      "title": "Applied machine learning",
+      "description": "Machine learning for business, neural networks and predictive analytics."
+    },
+    {
+      "title": "Social and ethical applications",
+      "description": "Social commerce, ethical AI and technology adoption."
+    }
+  ],
+  "skills": [
+    {
+      "title": "Data analytics",
+      "description": "Power BI, Tableau, Python, R, SAS, SPSS and Excel."
+    },
+    {
+      "title": "Research methods",
+      "description": "Quantitative, qualitative and mixed methods, surveys, case studies and experiments."
+    },
+    {
+      "title": "Statistical analysis",
+      "description": "Regression, structural equation modeling, PLS-SEM, factor analysis, time series and multivariate statistics."
+    },
+    {
+      "title": "Machine learning",
+      "description": "Supervised and unsupervised learning, deep learning, neural networks, NLP and predictive modeling."
+    },
+    {
+      "title": "Information systems",
+      "description": "Systems analysis, design and development, enterprise architecture and business process modeling."
+    },
+    {
+      "title": "Digital transformation",
+      "description": "TOGAF, business transformation, process reengineering and ArchiMate."
+    }
+  ],
+  "teaching": [
+    {
+      "title": "American University of Ras al Khaimah",
+      "description": "Business Intelligence and Big Data Analytics, Business Data Engineering, Analytics for Decision-Making, Business Information Systems, Business Data Mining, Visual Analytics, Managing Information Systems Performance, Research Methodology, Research Methods for Business, and MBA Investigative Thesis or Project."
+    },
+    {
+      "title": "University of Technology Sydney",
+      "description": "Business Process and IT Strategy, Enterprise Process Management, Networked Enterprise Architecture, Introduction to Information Systems, Collaborative Business Processes, Information Systems Architecture Design, Information Systems Strategy, and IT Professional and Society."
+    },
+    {
+      "title": "Macquarie University",
+      "description": "Generate Insights (Global MBA)."
+    },
+    {
+      "title": "University of New South Wales",
+      "description": "Data, Insights and Decisions."
+    },
+    {
+      "title": "Victoria University",
+      "description": "Management Information Systems."
+    }
+  ],
+  "certifications": [
+    {
+      "title": "Microsoft Power Platform (PL-200)",
+      "description": "Power Platform solutions."
+    },
+    {
+      "title": "Microsoft Azure AI (AI-900)",
+      "description": "Azure AI fundamentals."
+    },
+    {
+      "title": "TOGAF Levels 1 and 2",
+      "description": "Enterprise architecture."
+    },
+    {
+      "title": "Business Analytics / Data Science for Business",
+      "description": "Harvard Business School Online, July–December 2021."
+    },
+    {
+      "title": "SAS Visual Business Analytics",
+      "description": "SAS / Coursera, September–October 2021."
+    },
+    {
+      "title": "Google Data Analytics",
+      "description": "Google / Coursera, May–July 2021."
+    },
+    {
+      "title": "Business Statistics and Analysis",
+      "description": "Rice University / Coursera, July–August 2021."
+    },
+    {
+      "title": "Data Visualization with Tableau",
+      "description": "University of California / Coursera, June–July 2021."
+    }
+  ],
+  "service": [
+    {
+      "title": "Guest editor, Sustainability",
+      "description": "Sustainable Application of Artificial Intelligence and Machine Learning (from 2024)."
+    },
+    {
+      "title": "Guest editor, Sustainability",
+      "description": "Sustainable Information Systems (2019–2023)."
+    },
+    {
+      "title": "Associate editor, PeerJ Computer Science",
+      "description": "From 2021."
+    },
+    {
+      "title": "Associate editor, Journal of Global Information Management",
+      "description": "From 2016."
+    },
+    {
+      "title": "Journal reviewer",
+      "description": "Information and Management, Sustainability, Journal of Retailing and Consumer Services, Electronic Commerce Research, IEEE Access."
+    },
+    {
+      "title": "Conference reviewer",
+      "description": "AMCIS, PACIS, ACIS and HICSS."
+    },
+    {
+      "title": "Academic advisor",
+      "description": "AURAK School of Business, from 2022 as listed in the CV."
+    },
+    {
+      "title": "Program coordinator and academic advisor",
+      "description": "UTS Faculty of Engineering and IT, 2018–2022. Master of IT (Business Information Systems) and Master of Information Systems."
+    },
+    {
+      "title": "Grants manager (investigator)",
+      "description": "UTS Faculty of Engineering and IT, from 2021."
+    },
+    {
+      "title": "Curriculum development",
+      "description": "Undergraduate and postgraduate Business Analytics courses, Information Systems teaching materials, analytics assessments and integration of emerging technologies."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Researcher of the Year",
+      "description": "AURAK School of Business, 2023 and 2024."
+    },
+    {
+      "title": "Best Paper Award",
+      "description": "ISD 2016, Sweden. Assessing Web Content Accessibility of E-Commerce Websites for People with Disabilities."
+    },
+    {
+      "title": "International Research Scholarship",
+      "description": "University of Technology Sydney, 2012–2015."
+    },
+    {
+      "title": "Executive Dean’s Award",
+      "description": "Graduate Certificate of Applied Artificial Intelligence, 2024."
+    }
+  ],
+  "projects": [
+    {
+      "title": "Project Matching System",
+      "description": "Principal investigator. MBRSLP, AED 38,000, 2023–2025."
+    },
+    {
+      "title": "SECURE – A Learning and Evaluation Platform for Student Entrepreneurs",
+      "description": "Co-investigator. MBRSLP, AED 38,000, 2023–2025."
+    },
+    {
+      "title": "Teaching in the Metaverse: Using Virtual Reality (VR) to Improve Student Engagement in the Classroom",
+      "description": "Co-investigator. MBRSLP, AED 38,000, 2023–2025."
+    },
+    {
+      "title": "Customer Return Engagement Behavior: Impact on Sales Return",
+      "description": "Co-investigator. AURAK seed grant, AED 10,000, 2023–2024."
+    },
+    {
+      "title": "Digital Privacy in the Age of Big Data and Machine Learning: People's Expectations and Experiences",
+      "description": "Principal investigator. King Abdulaziz University, AUD 8,000, 2021–2022."
+    },
+    {
+      "title": "The Effect of the Use of Interactive Infographic in the Development of Cyber Security Competencies among Umm Al-Qura University Students",
+      "description": "Principal investigator. Umm Al-Qura University, AUD 7,000, 2021–2022."
+    },
+    {
+      "title": "Unified Quality of Service Assessment Framework (UQoSA) for Establishing a Reliable Relationship in Cloud",
+      "description": "Co-investigator. UTS, AUD 9,000, 2017."
+    },
+    {
+      "title": "Cultural e-commerce framework",
+      "description": "Principal investigator. UTS, AUD 5,000, 2014."
+    }
+  ],
+  "supervision": [
+    {
+      "title": "Ayesha Alzaabi",
+      "description": "School of Business, American University of Ras al Khaimah, UAE 2024 Opportunities and Challenges in the Implementation of AI in Accounting and Auditing Software · Principal Supervisor"
+    },
+    {
+      "title": "Fatima Alshehhi",
+      "description": "School of Business, American University of Ras al Khaimah, UAE 2024 Impact of Credit Analysis Methodologies On Loan Approval Process in Financial Institutions · Principal Supervisor"
+    },
+    {
+      "title": "Aamna Alshameili",
+      "description": "School of Business, American University of Ras al Khaimah, UAE 2023 Exploring AI-enabled Green Marketing and Green Intention · Principal Supervisor"
+    },
+    {
+      "title": "Thomas Dolmark",
+      "description": "University of Technology Sydney, Australia 2018 - 2020 The Effect of Individual's Technological Belief and Usage on their Absorptive Capacity towards their Learning Behaviour in the Learning Environment · Principal Supervisor"
+    },
+    {
+      "title": "Ankit Khand",
+      "description": "Excelsia College, Sydney, Australia 2022- 2024 Exploring the Role and Impact of Artificial Intelligence in Primary School Education · Principal Supervisor"
+    },
+    {
+      "title": "Thomas Dolmark",
+      "description": "University of Technology Sydney, Australia 2021 - 2025 Absorptive Capacity in the Learning Environment through Agent-based Modelling · Principal Supervisor"
+    },
+    {
+      "title": "Zain Shah",
+      "description": "University of Technology Sydney, Australia 2022- 2025 Factors Influencing Continuance Intention in Augmented Reality Platforms · Co-supervisor"
+    },
+    {
+      "title": "Christian Wright",
+      "description": "University of Technology Sydney, Australia 2023 - Present An objective approach to measuring the effectiveness of Remote Workers in the Contact Centre · Co-supervisor"
+    },
+    {
+      "title": "Abdurrahman",
+      "description": "University of Technology Sydney, Australia 2021 - 2025 Social Media Analysis to Enhance Sustainable Knowledge Management · Co-supervisor"
+    },
+    {
+      "title": "Mamdouh Salem",
+      "description": "University of Technology Sydney, Australia 2018 - 2022 Factors Influencing Saudi Higher Education Creative Environment · Principal Supervisor"
+    },
+    {
+      "title": "Lifu Li",
+      "description": "University of Technology Sydney, Australia 2019 - 2022 Factors affecting online-startup motivation of ethnic minority groups on live streaming platforms based on the push-pull theory · Co-supervisor"
+    },
+    {
+      "title": "Aleem Mohammed",
+      "description": "University of Technology Sydney, Australia 2019-2021Value Proposition Innovation through Dynamic Cloud Capability · Co-supervisor"
+    },
+    {
+      "title": "Junaid Rehman",
+      "description": "University of Technology Sydney, Australia 2019-2021Creating Multi-Stakeholder Value By Leveraging High Performance Work Practices: An Intellectual Capital Perspective · Co-supervisor"
+    },
+    {
+      "title": "Saad Alaklabi",
+      "description": "University of Technology Sydney, Australia 2017 - 2021 Factors Influencing the Intention to Adopt Cryptocurrency: An Empirical Study Using Theory of Reasoned Action (TRA) · Co-supervisor"
+    },
+    {
+      "title": "Mujd Attar",
+      "description": "University of Technology Sydney, 2016 - 2020 Knowledge sharing practices, intellectual capital and organizational performance · Co-supervisor"
+    }
+  ]
+}
