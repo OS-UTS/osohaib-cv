@@ -1,5 +1,5 @@
 import {el} from './cv.js';
-import {pages,loadPage} from './layouts.js';
+import {pages,loadPage,scholarUrl} from './layouts.js';
 const content=document.querySelector('#content');
 const nav=document.querySelector('nav');
 const requested=new URLSearchParams(location.search).get('section') || location.hash.slice(1);
@@ -49,11 +49,22 @@ async function show(){
   content.replaceChildren(el('h1',current.label));
   if(!groups.length)content.append(el('p','No published records yet.'));
   if(current.id==='publications'){
+    const summary=el('div');summary.className='scholar-summary';
+    summary.append(link(scholarUrl,'Google Scholar profile ↗'),el('p','3,247 citations · h-index 29 · i10-index 63'),el('small','All-time metrics · Scholar snapshot, 12 December 2026'));
+    content.append(summary);
     const input=el('input');input.type='search';input.className='search';input.placeholder='Search publications';input.setAttribute('aria-label',input.placeholder);
-    input.oninput=()=>content.querySelectorAll('.group').forEach(group=>{
+    const years=el('select');years.setAttribute('aria-label','Filter by year');years.add(new Option('All years',''));
+    groups.forEach(g=>years.add(new Option(g.label,g.label)));
+    const message=el('p');message.setAttribute('role','status');
+    const filter=()=>{
+      content.querySelectorAll('.group').forEach(group=>{
       group.querySelectorAll('.citation').forEach(p=>p.hidden=!p.textContent.toLowerCase().includes(input.value.toLowerCase().trim()));
-      group.hidden=!group.querySelector('.citation:not([hidden])');
-    });content.append(input);
+      group.hidden=Boolean(years.value && years.value!==group.firstChild.textContent)||!group.querySelector('.citation:not([hidden])');
+      });
+      message.textContent=content.querySelector('.group:not([hidden])')?'':'No matching publications.';
+    };
+    years.onchange=filter;input.oninput=filter;
+    const controls=el('div');controls.className='filters';controls.append(input,years);content.append(controls,message);
   }
   groups.forEach(group=>content.append(render(group)));
 }

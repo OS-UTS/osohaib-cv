@@ -1,0 +1,6 @@
+.scholar-summary{border-left:3px solid #73968b;background:#edf2ed;padding:14px 18px;margin-bottom:20px}
+.scholar-summary p{margin:4px 0;font-weight:600}
+.scholar-summary small{color:#47625b}
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:18px}
+.filters .search{margin:0}
+.filters select{font:inherit;padding:10px 14px;border:1px solid #aabbb4;border-radius:4px;background:white}

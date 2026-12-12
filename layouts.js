@@ -1,5 +1,8 @@
 import {sections,rows} from './cv.js';
 import {presentation} from './presentation.js';
+import {references} from './references.js';
+
+export const scholarUrl='https://scholar.google.com/citations?user=PB7c9SwAAAAJ&hl=en';
 
 export const pages=sections.filter(s=>s.id!=='research').map(s=>s.id==='skills'?{...s,label:'Skills and Research interests'}:s);
 export const portrait=value=>/^https?:\/\//i.test(value||'') || /^data:image\/(jpeg|png);base64,/i.test(value||'');
@@ -22,8 +25,14 @@ function authorList(value=''){
 export function citation(r){
   const venue=[r.venue,[r.volume,r.issue?'('+r.issue+')':''].filter(Boolean).join(''),r.pages].filter(Boolean).join(', ');
   const sentence=s=>s&&!/[.!?]$/.test(s)?s+'.':s;
-  const link=r.doi?(r.doi.startsWith('http')?r.doi:'https://doi.org/'+r.doi):r.url;
-  return {lead:[authorList(r.authors||''),'('+(r.publication_year||'n.d.')+').',sentence(r.title)].filter(Boolean).join(' '),venue:sentence(venue),url:/^https?:\/\//i.test(link||'')?link:'',rank:r.ranking?'['+r.ranking.trim().replace(/^\[|\]$/g,'')+']':''};
+  const ref=references[r.id];
+  const authors=ref && r.authors===ref.originalAuthors?ref.authors:authorList(r.authors||'');
+  const title=ref && r.title===ref.originalTitle?ref.title:r.title;
+  const edited=[r.volume,r.issue,r.pages].some((value,i)=>value!=null && value!==ref?.importedDetails[i]);
+  const details=ref && r.venue===ref.originalVenue && !edited?ref.details:sentence(venue);
+  const link=r.doi?(r.doi.startsWith('http')?r.doi:'https://doi.org/'+r.doi):r.url||ref?.url;
+  const ending=details.startsWith('[')?title:sentence(title);
+  return {lead:[authors,'('+(r.publication_year||'n.d.')+').',ending].filter(Boolean).join(' '),venue:details,url:/^https?:\/\//i.test(link||'')?link:'',rank:r.ranking?'['+r.ranking.trim().replace(/^\[|\]$/g,'')+']':''};
 }
 function blocks(s,records){
   if(s.id==='publications'){
@@ -36,7 +45,7 @@ function blocks(s,records){
       return [r.title,[r.organization,r.item_date,details,r.url].filter(Boolean).join('\n'),role.join(' · ')];
     })})).filter(b=>b.items.length);
   }
-  const kind=['teaching','service','employment','skills','research'].includes(s.id)?'list':'cards';
+  const kind=s.id==='employment'?'list':'cards';
   return [{kind,label:['skills','research'].includes(s.id)?s.label:'',items:records.map(r=>({...presentation(s,r),photo:s.id==='profile'&&portrait(r.photo_url)?r.photo_url:null}))}];
 }
 export async function loadPage(page){

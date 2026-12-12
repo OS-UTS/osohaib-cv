@@ -1,4 +1,4 @@
-import {pages,loadPage} from './layouts.js';
+import {pages,loadPage,scholarUrl} from './layouts.js';
 
 function script(src){
   return new Promise((resolve,reject)=>{
@@ -35,6 +35,7 @@ export async function download(){
   pages.forEach((page,i)=>{
     if(!groups[i].length)return;
     content.push({text:page.label,headlineLevel:1,bold:true,color:navy,fontSize:18,margin:[0,15,0,6]});
+    if(page.id==='publications')content.push({text:'Google Scholar profile',link:scholarUrl,color:teal,decoration:'underline'});
     for(const block of groups[i]){
       if(block.label)content.push({text:block.label,headlineLevel:2,bold:true,fontSize:13,color:teal,margin:[0,7,0,4]});
       content.push(...render(block));
