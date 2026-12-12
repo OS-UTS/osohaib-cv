@@ -9,13 +9,13 @@ function draw(){
   form.replaceChildren();
   const row=records.find(r=>r.id===record.value);
   for(const key of config().fields){
-    const label=el('label',key.replaceAll('_',' '));
+    const label=el('label',key==='sort_order'?'Display order (lower numbers appear first)':key.replaceAll('_',' '));
     const input=el(['bio','description','abstract'].includes(key)?'textarea':'input');
     input.name=key;
     if(input.tagName==='INPUT') input.type=key==='is_current'?'checkbox':/year|count|sort_order/.test(key)?'number':key.endsWith('_date')&&key!=='item_date'?'date':key.endsWith('url')?'url':key==='email'?'email':'text';
     input.required=['full_name','institution','degree','title'].includes(key);
     if(input.type==='checkbox') input.checked=!!row?.[key];
-    else input.value=row?.[key]??(key==='sort_order'?0:'');
+    else input.value=row?.[key]??(key==='sort_order'?Math.max(0,...records.map(r=>r.sort_order))+1:'');
     label.append(input);form.append(label);
   }
   {
@@ -36,7 +36,7 @@ async function load(selected=''){
   try{
     const data=await rows(config());if(ticket!==version)return;
     records=data;record.add(new Option('New record',''));
-    records.forEach(r=>record.add(new Option(r[config().fields[0]],r.id)));
+    records.forEach(r=>record.add(new Option((r.sort_order!=null?r.sort_order+' · ':'')+r[config().fields[0]],r.id)));
     record.value=selected;draw();
   }catch(e){if(ticket===version)status.textContent=e.message}
 }

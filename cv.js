@@ -6,7 +6,7 @@ export const sections = [
   ['Publications','publications','title authors venue publication_year publication_type doi url abstract citation_count sort_order'],
   ['Academic employment','employment','title institution start_date end_date is_current description sort_order'],
   ['Education','education','degree institution field start_year end_year description sort_order'],
-  ...Object.entries({research:'Research interests',teaching:'Teaching',supervision:'Supervision',awards:'Awards',conferences:'Conferences & presentations',service:'Professional service',skills:'Skills',projects:'Projects & grants',certifications:'Certifications',memberships:'Academic memberships',news:'Media & news'}).map(([key,label])=>[label,'cv_items','title organization item_date description url sort_order',key])
+  ...Object.entries({research:'Research interests',projects:'Projects & grants',teaching:'Teaching',supervision:'Supervision',awards:'Awards',service:'Professional service',skills:'Skills',certifications:'Certifications'}).map(([key,label])=>[label,'cv_items','title organization item_date description url sort_order',key])
 ].map(([label,table,fields,section])=>({label,table,fields:fields.split(' '),section,id:section||table}));
 
 export function el(tag, content) {

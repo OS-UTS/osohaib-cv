@@ -1,50 +1,59 @@
-import {db,sections,rows,el,safeLink} from './cv.js';
-const main=document.querySelector('main'), nav=document.querySelector('nav');
-// Serve the approved CV edition until the owner activates the editable database.
-const activation=await db.rpc('cv_is_live');
-const initialEdition=activation.error?.code==='PGRST202'
-  ? await fetch('cv-edition.json').then(response=>response.json()) : null;
-const results=await Promise.allSettled(sections.map(config=>
-  initialEdition ? initialEdition[config.id] || [] : rows(config)
-));
-sections.forEach((c,i)=>{
-  const result=results[i];
-  let block=document.getElementById(c.id);
-  if(result.status==='rejected'){
-    if(block)block.querySelector('[role=status]').textContent='Records could not be loaded.';
-    return;
+import {el,rows,sections} from './cv.js';
+import {presentation} from './presentation.js';
+const content=document.querySelector('#content');
+const nav=document.querySelector('nav');
+const requested=new URLSearchParams(location.search).get('section') || location.hash.slice(1);
+const current=sections.find(c=>c.id===requested)||sections[0];
+for(const section of sections){
+  const link=el('a',section.label);link.href='index.html?section='+section.id;
+  if(section===current)link.setAttribute('aria-current','page');
+  nav.append(link);
+}
+document.title=current.label+' · Dr. Osama Sohaib';
+document.querySelector('#menu').onclick=e=>{
+  e.target.setAttribute('aria-expanded',document.querySelector('aside').classList.toggle('open'));
+};
+function showRecord(row){
+  const view=presentation(current,row);
+  const card=el('article'),body=el('div');
+  card.className=current.id==='publications'?'publication':current.id==='profile'?'profile':'card';
+  if(current.id==='publications'){
+    const year=el('span',row.publication_year||'—');year.className='year';card.append(year);
   }
-  const visible=result.value.filter(r=>r.is_published!==false);
-  if(!visible.length){
-    if(block)block.querySelector('[role=status]').textContent='No records published yet.';
-    return;
+  if(current.id==='profile' && /^https?:\/\//i.test(row.photo_url||'')){
+    const img=el('img');img.src=row.photo_url;img.alt=view.title;body.append(img);
   }
-  if(!block){
-    block=el('section');block.id=c.id;block.className='section-block';
-    block.append(el('h3',c.label));main.append(block);
-    const link=el('a',c.label);link.href='#'+c.id;nav.append(link);
-    link.onclick=()=>document.querySelector('.sidebar').classList.remove('open');
-  }
-  block.querySelector('[role=status]')?.remove();
-  const cards=visible.map(row=>{
-    const card=el('article');card.append(el('h4',row[c.fields[0]]));
-    for(const field of c.fields.slice(1)){
-      const value=row[field];if(value==null||value===''||field==='sort_order')continue;
-      if(field.endsWith('url')){
-        const link=safeLink(value,field==='cv_url'?'Download CV':field.replaceAll('_',' '));
-        if(link)card.append(link);
-      }else if(field==='is_current'){if(value)card.append(el('p','Current position'))}
-      else card.append(el('p',value));
+  body.append(el('h2',view.title));
+  const meta=current.id==='publications'?row.publication_type:view.meta;
+  if(meta){const line=el('p',meta);line.className='meta';body.append(line)}
+  for(const line of view.detail)body.append(el('p',line));
+  if(view.links.length){
+    const links=el('div');links.className='links';
+    for(const [url,label] of view.links){
+      const link=el('a',label);link.href=url;link.target='_blank';link.rel='noopener noreferrer';links.append(link);
     }
-    return card;
-  });
-  if(!cards.length)return;
-  if(c.table==='publications'){
-    const search=el('input');search.type='search';search.placeholder='Search publications';search.setAttribute('aria-label',search.placeholder);
-    search.oninput=()=>cards.forEach(card=>card.hidden=!card.textContent.toLowerCase().includes(search.value.toLowerCase()));
-    block.append(search);
+    body.append(links);
   }
-  block.append(...cards);
-});
-if(results.some(r=>r.status==='rejected'))main.prepend(el('p','Some CV sections could not be loaded. Please refresh to try again.'));
-document.querySelector('.download').onclick=e=>{e.preventDefault();window.print()};
+  card.append(body);return card;
+}
+async function show(){
+  const records=(await rows(current)).filter(r=>r.is_published);
+  content.replaceChildren(el('h1',current.label));
+  if(!records.length){content.append(el('p','No published records yet.'));return}
+  const list=el('div');
+  const cards=records.map(showRecord);
+  if(current.id==='publications'){
+    const search=el('input');search.type='search';search.className='search';
+    search.placeholder='Search title, author, journal or year';search.setAttribute('aria-label',search.placeholder);
+    search.oninput=()=>cards.forEach(card=>card.hidden=!card.textContent.toLowerCase().includes(search.value.trim().toLowerCase()));content.append(search);
+  }else list.className='grid';
+  list.append(...cards);content.append(list);
+}
+show().catch(()=>{content.textContent='Unable to load this section. Refresh to try again.'});
+document.querySelector('#pdf').onclick=async e=>{
+  const button=e.currentTarget;button.disabled=true;button.textContent='Preparing PDF…';
+  try{
+    const {download}=await import('./download.js');await download();
+  }catch{alert('The complete CV could not be downloaded. Please try again.')}
+  finally{button.disabled=false;button.textContent='Download current CV · PDF'}
+};
