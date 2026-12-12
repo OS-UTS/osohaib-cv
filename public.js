@@ -1,5 +1,5 @@
 import {el} from './cv.js';
-import {pages,loadPage,scholarUrl} from './layouts.js';
+import {pages,loadPage,scholarUrl,scholarSnapshot} from './layouts.js';
 const content=document.querySelector('#content');
 const nav=document.querySelector('nav');
 const requested=new URLSearchParams(location.search).get('section') || location.hash.slice(1);
@@ -25,10 +25,16 @@ function render(block){
     for(const values of block.items){const row=body.insertRow();values.forEach(v=>row.append(el('td',v)))}
     scroll.append(table);group.append(scroll);
   }else if(block.kind==='citations'){
-    for(const c of block.items){
-      const p=el('p');p.className='citation';p.append(c.lead+' ',el('i',c.venue));
-      if(c.url)p.append(' ',link(c.url,c.url));
-      if(c.rank)p.append(' ',el('strong',c.rank));group.append(p);
+    for(const parts of block.items){
+      const p=el('p');p.className='citation';
+      for(const part of parts){
+        const run=part.link?link(part.link,part.text):el('span',part.text);
+        if(part.italics)run.style.fontStyle='italic';
+        if(part.bold)run.style.fontWeight='bold';
+        if(part.highlight)run.className='word-highlight';
+        p.append(run);
+      }
+      group.append(p);
     }
   }else{
     const list=el('div');list.className=block.kind==='cards'?'grid':'ruled';
@@ -37,6 +43,10 @@ function render(block){
       if(item.photo){const img=el('img');img.className='portrait';img.src=item.photo;img.alt=item.title;entry.append(img)}
       entry.append(el('h2',item.title));if(item.meta){const p=el('p',item.meta);p.className='meta';entry.append(p)}
       item.detail.forEach(line=>entry.append(el('p',line)));
+      if(item.courses?.length){
+        const courses=el('ul');courses.className='courses';
+        item.courses.forEach(course=>courses.append(el('li',course)));entry.append(courses);
+      }
       const links=el('div');links.className='links';item.links.forEach(([url,label])=>links.append(link(url,label)));
       if(links.childElementCount)entry.append(links);list.append(entry);
     }
@@ -50,10 +60,11 @@ async function show(){
   if(!groups.length)content.append(el('p','No published records yet.'));
   if(current.id==='publications'){
     const summary=el('div');summary.className='scholar-summary';
-    summary.append(link(scholarUrl,'Google Scholar profile ↗'),el('p','3,247 citations · h-index 29 · i10-index 63'),el('small','All-time metrics · Scholar snapshot, 12 December 2026'));
+    summary.append(link(scholarUrl,'Google Scholar profile ↗'),el('p',scholarSnapshot.metrics),el('small',scholarSnapshot.date));
     content.append(summary);
     const input=el('input');input.type='search';input.className='search';input.placeholder='Search publications';input.setAttribute('aria-label',input.placeholder);
     const years=el('select');years.setAttribute('aria-label','Filter by year');years.add(new Option('All years',''));
+    const yearLabel=el('label','Year ');yearLabel.append(years);
     groups.forEach(g=>years.add(new Option(g.label,g.label)));
     const message=el('p');message.setAttribute('role','status');
     const filter=()=>{
@@ -64,7 +75,7 @@ async function show(){
       message.textContent=content.querySelector('.group:not([hidden])')?'':'No matching publications.';
     };
     years.onchange=filter;input.oninput=filter;
-    const controls=el('div');controls.className='filters';controls.append(input,years);content.append(controls,message);
+    const controls=el('div');controls.className='filters';controls.append(input,yearLabel);content.append(controls,message);
   }
   groups.forEach(group=>content.append(render(group)));
 }

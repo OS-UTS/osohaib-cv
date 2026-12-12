@@ -1,4 +1,4 @@
-import {pages,loadPage,scholarUrl} from './layouts.js';
+import {pages,loadPage,scholarUrl,scholarSnapshot} from './layouts.js';
 
 function script(src){
   return new Promise((resolve,reject)=>{
@@ -11,6 +11,7 @@ function entry(item){
   if(item.photo?.startsWith('data:image/'))stack.unshift({image:item.photo,fit:[75,85],margin:[0,0,0,6]});
   if(item.meta)stack.push({text:item.meta,color:teal,margin:[0,2,0,3]});
   stack.push(...item.detail.map(text=>({text})));
+  if(item.courses?.length)stack.push({ul:item.courses,margin:[4,4,0,2]});
   if(item.links.length)stack.push({text:item.links.map(([link,text])=>({text:text+'   ',link,color:teal,decoration:'underline'})),margin:[0,4,0,0]});
   return {stack,margin:[4,5,4,5]};
 }
@@ -18,7 +19,10 @@ function render(block){
   if(block.kind==='table'){
     return [{table:{headerRows:1,widths:['22%','*','18%'],body:[block.headers.map(text=>({text,bold:true,color:'white',fillColor:navy})),...block.items]},layout:{fillColor:i=>i%2===0?'#eff4f0':null,hLineWidth:()=>0.4,vLineWidth:()=>0,hLineColor:()=>'#c6d4ce',paddingTop:()=>5,paddingBottom:()=>5}}];
   }
-  if(block.kind==='citations')return block.items.map(c=>({text:[c.lead+' ',{text:c.venue,italics:true},c.url?{text:' '+c.url,link:c.url,color:teal}:'',{text:c.rank?' '+c.rank:'',bold:true,color:teal}],margin:[12,3,0,4],leadingIndent:-12}));
+  if(block.kind==='citations')return block.items.map(parts=>({
+    text:parts.map(({highlight,link,...run})=>({...run,...(highlight?{background:'#fff19c'}:{}),...(link?{link,color:teal,decoration:'underline'}:{})})),
+    margin:[12,3,0,4],leadingIndent:-12
+  }));
   if(block.kind==='list')return block.items.map(item=>({table:{widths:['*'],body:[[entry(item)]]},layout:'headerLineOnly',margin:[0,0,0,4]}));
   const result=[];
   for(let i=0;i<block.items.length;i+=2){
@@ -35,7 +39,7 @@ export async function download(){
   pages.forEach((page,i)=>{
     if(!groups[i].length)return;
     content.push({text:page.label,headlineLevel:1,bold:true,color:navy,fontSize:18,margin:[0,15,0,6]});
-    if(page.id==='publications')content.push({text:'Google Scholar profile',link:scholarUrl,color:teal,decoration:'underline'});
+    if(page.id==='publications')content.push({text:'Google Scholar profile',link:scholarUrl,color:teal,decoration:'underline'},{text:scholarSnapshot.metrics,bold:true},{text:scholarSnapshot.date,fontSize:8});
     for(const block of groups[i]){
       if(block.label)content.push({text:block.label,headlineLevel:2,bold:true,fontSize:13,color:teal,margin:[0,7,0,4]});
       content.push(...render(block));

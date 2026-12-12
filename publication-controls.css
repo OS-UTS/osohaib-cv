@@ -3,4 +3,9 @@
 .scholar-summary small{color:#47625b}
 .filters{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:18px}
 .filters .search{margin:0}
+.word-highlight{background:#fff19c}
+.courses{margin:.6rem 0 0;padding-left:1.25rem}
+.courses li+li{margin-top:.25rem}
+.grid{align-items:stretch}
+.grid>.card{border-top:4px solid #428078;box-shadow:0 3px 12px #15343a0f}
 .filters select{font:inherit;padding:10px 14px;border:1px solid #aabbb4;border-radius:4px;background:white}

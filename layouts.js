@@ -1,8 +1,10 @@
 import {sections,rows} from './cv.js';
 import {presentation} from './presentation.js';
 import {references} from './references.js';
+import {wordRuns} from './word-runs.js';
 
 export const scholarUrl='https://scholar.google.com/citations?user=PB7c9SwAAAAJ&hl=en';
+export const scholarSnapshot={metrics:'3,247 citations · h-index 29 · i10-index 63',date:'All-time metrics · Scholar snapshot, 12 December 2026'};
 
 export const pages=sections.filter(s=>s.id!=='research').map(s=>s.id==='skills'?{...s,label:'Skills and Research interests'}:s);
 export const portrait=value=>/^https?:\/\//i.test(value||'') || /^data:image\/(jpeg|png);base64,/i.test(value||'');
@@ -32,9 +34,35 @@ export function citation(r){
   const details=ref && r.venue===ref.originalVenue && !edited?ref.details:sentence(venue);
   const link=r.doi?(r.doi.startsWith('http')?r.doi:'https://doi.org/'+r.doi):r.url||ref?.url;
   const ending=details.startsWith('[')?title:sentence(title);
-  return {lead:[authors,'('+(r.publication_year||'n.d.')+').',ending].filter(Boolean).join(' '),venue:details,url:/^https?:\/\//i.test(link||'')?link:'',rank:r.ranking?'['+r.ranking.trim().replace(/^\[|\]$/g,'')+']':''};
+  const source=wordRuns[r.id];
+  const useWord=source && !edited && r.title===ref.originalTitle && r.venue===ref.originalVenue
+    && r.authors===ref.originalAuthors && source.some(run=>run.text.includes('('+r.publication_year+').'))
+    && (!(r.doi||r.url)||source.some(run=>run.link===link));
+  const parts=useWord?[...source]:[{text:[authors,'('+(r.publication_year||'n.d.')+').',ending].filter(Boolean).join(' ')},{text:' '+details,italics:true}];
+  if(!useWord && /^https?:\/\//i.test(link||''))parts.push({text:' '+link,link});
+  if(r.ranking)parts.push({text:' ['+r.ranking.trim().replace(/^\[|\]$/g,'')+']',bold:true});
+  return parts;
+}
+function teachingCards(records){
+  const schools=new Map();
+  for(const r of records){
+    const school=r.organization||r.title;
+    if(!schools.has(school))schools.set(school,{title:school,detail:[],courses:[],links:[]});
+    const item=schools.get(school);
+    const description=(r.description||'').trim();
+    // The two imported multi-course lists use commas. UNSW's single course
+    // "Data, Insights and Decisions" includes a comma in its official title.
+    let courses=description.split(/\n+|;\s*/);
+    if(courses.length===1 && description.includes(', and ') && !r.organization)courses=description.split(/, (?:and )?/);
+    if(r.organization && r.title!==school)courses=[r.title,...courses];
+    item.courses.push(...courses.map(s=>s.trim().replace(/\.$/,'')).filter(Boolean));
+    if(r.item_date)item.detail.push(r.item_date);
+    if(/^https?:\/\//i.test(r.url||''))item.links.push([r.url,'Course details']);
+  }
+  return [...schools.values()];
 }
 function blocks(s,records){
+  if(s.id==='teaching')return [{kind:'cards',items:teachingCards(records)}];
   if(s.id==='publications'){
     const years=[...new Set(records.map(r=>r.publication_year))].sort((a,b)=>(b||0)-(a||0));
     return years.map(year=>({kind:'citations',label:String(year||'Undated'),items:records.filter(r=>r.publication_year===year).map(citation)}));
