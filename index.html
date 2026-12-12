@@ -9,10 +9,15 @@
   <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
   <aside class="sidebar">
     <div class="brand-mark">OS</div><h1>Osama<br>Sohaib</h1><p class="role">Academic CV</p>
-    <nav aria-label="CV sections"></nav>
+    <nav aria-label="CV sections"><a href="#profile">Profile & contact</a><a href="#education">Education</a><a href="#employment">Academic employment</a><a href="#publications">Publications</a></nav>
     <div class="sidebar-footer"><a href="admin.html">Admin sign in</a><a class="download" href="#">Print / save PDF</a></div>
   </aside>
-  <main><section class="hero section-block"><div><p class="eyebrow accent">Academic CV</p><h2>Osama Sohaib</h2><p>Research, publications and teaching.</p></div></section></main>
+  <main>
+    <section id="profile" class="section-block"><h3>Profile & contact</h3><p role="status">Loading records…</p></section>
+    <section id="education" class="section-block"><h3>Education</h3><p role="status">Loading records…</p></section>
+    <section id="employment" class="section-block"><h3>Academic employment</h3><p role="status">Loading records…</p></section>
+    <section id="publications" class="section-block"><h3>Publications</h3><p role="status">Loading records…</p></section>
+  </main>
   <script src="app.js"></script><script type="module" src="public.js"></script>
 </body>
 </html>
