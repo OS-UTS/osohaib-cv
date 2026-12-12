@@ -1,29 +1,47 @@
-import {rows,sections} from './cv.js';
-import {presentation} from './presentation.js';
+import {pages,loadPage} from './layouts.js';
+
 function script(src){
   return new Promise((resolve,reject)=>{
     const tag=document.createElement('script');tag.src=src;tag.onload=resolve;tag.onerror=reject;document.head.append(tag);
   });
 }
+const navy='#15343a',teal='#215955';
+function entry(item){
+  const stack=[{text:item.title,bold:true,fontSize:12,color:navy}];
+  if(item.photo?.startsWith('data:image/'))stack.unshift({image:item.photo,fit:[75,85],margin:[0,0,0,6]});
+  if(item.meta)stack.push({text:item.meta,color:teal,margin:[0,2,0,3]});
+  stack.push(...item.detail.map(text=>({text})));
+  if(item.links.length)stack.push({text:item.links.map(([link,text])=>({text:text+'   ',link,color:teal,decoration:'underline'})),margin:[0,4,0,0]});
+  return {stack,margin:[4,5,4,5]};
+}
+function render(block){
+  if(block.kind==='table'){
+    return [{table:{headerRows:1,widths:['22%','*','18%'],body:[block.headers.map(text=>({text,bold:true,color:'white',fillColor:navy})),...block.items]},layout:{fillColor:i=>i%2===0?'#eff4f0':null,hLineWidth:()=>0.4,vLineWidth:()=>0,hLineColor:()=>'#c6d4ce',paddingTop:()=>5,paddingBottom:()=>5}}];
+  }
+  if(block.kind==='citations')return block.items.map(c=>({text:[c.lead+' ',{text:c.venue,italics:true},c.url?{text:' '+c.url,link:c.url,color:teal}:'',{text:c.rank?' '+c.rank:'',bold:true,color:teal}],margin:[12,3,0,4],leadingIndent:-12}));
+  if(block.kind==='list')return block.items.map(item=>({table:{widths:['*'],body:[[entry(item)]]},layout:'headerLineOnly',margin:[0,0,0,4]}));
+  const result=[];
+  for(let i=0;i<block.items.length;i+=2){
+    const pair=block.items.slice(i,i+2);
+    result.push({columns:pair.map(item=>({width:'*',table:{widths:['*'],body:[[{...entry(item),fillColor:'#f0f4f0'}]]},layout:'noBorders'})),columnGap:8,margin:[0,2,0,5]});
+  }
+  return result;
+}
 export async function download(){
   if(!window.pdfMake)await script('https://cdn.jsdelivr.net/npm/pdfmake@0.2.18/build/pdfmake.min.js');
   if(!window.pdfMake.vfs)await script('https://cdn.jsdelivr.net/npm/pdfmake@0.2.18/build/vfs_fonts.js');
-  const groups=await Promise.all(sections.map(rows));
-  const content=[{text:'Dr. Osama Sohaib',fontSize:26,bold:true,color:'#15343a'},{text:'Curriculum vitae',fontSize:13,margin:[0,2,0,10]}];
-  sections.forEach((section,i)=>{
-    const records=groups[i].filter(r=>r.is_published);
-    records.forEach((record,j)=>{
-      const item=presentation(section,record);
-      const stack=[];
-      if(j===0)stack.push({text:section.label,style:'section'});
-      stack.push({text:item.title,style:'title'});
-      if(item.meta)stack.push({text:item.meta,color:'#40645d'});
-      stack.push(...item.detail.map(text=>({text})),...item.links.map(([link,text])=>({text,link,color:'#185e64',decoration:'underline'})));
-      // Keep headings with the record start while allowing long descriptions to flow.
-      content.push({stack:stack.splice(0,j===0?2:1),unbreakable:true,margin:[0,8,0,2]},...stack);
-    });
+  const groups=await Promise.all(pages.map(loadPage));
+  const content=[{text:'Dr. Osama Sohaib',fontSize:26,bold:true,color:navy},{text:'Curriculum vitae',color:teal}];
+  pages.forEach((page,i)=>{
+    if(!groups[i].length)return;
+    content.push({text:page.label,headlineLevel:1,bold:true,color:navy,fontSize:18,margin:[0,15,0,6]});
+    for(const block of groups[i]){
+      if(block.label)content.push({text:block.label,headlineLevel:2,bold:true,fontSize:13,color:teal,margin:[0,7,0,4]});
+      content.push(...render(block));
+    }
   });
-  const doc={pageSize:'A4',pageMargins:[48,42,48,46],info:{title:'Dr. Osama Sohaib — Curriculum vitae'},defaultStyle:{fontSize:10,lineHeight:1.18},styles:{section:{bold:true,fontSize:16,color:'#15545a',margin:[0,8,0,5]},title:{bold:true,fontSize:11}},content,
-    footer:(page,total)=>({text:'Dr. Osama Sohaib   ·   '+page+' / '+total,alignment:'right',fontSize:9,margin:[0,12,48,0]})};
+  const doc={pageSize:'A4',pageMargins:[40,38,40,42],defaultStyle:{fontSize:9.5,lineHeight:1.15},content,
+    pageBreakBefore:(node,next)=>Boolean(node.headlineLevel&&!next.length),
+    footer:(n,total)=>({text:'Dr. Osama Sohaib   ·   '+n+' / '+total,alignment:'right',fontSize:9,margin:[0,12,40,0]})};
   await new Promise(resolve=>window.pdfMake.createPdf(doc).download('Dr-Osama-Sohaib-CV.pdf',resolve));
 }

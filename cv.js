@@ -3,10 +3,10 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 export const db = createClient('https://ohahlfivdonaupszforf.supabase.co', 'sb_publishable_XfWSaKPsp8pobq2bvkqkLQ_cHcy4A_z');
 export const sections = [
   ['Profile & contact','profile','full_name headline bio email phone location photo_url cv_url orcid_url google_scholar_url linkedin_url website_url'],
-  ['Publications','publications','title authors venue publication_year publication_type doi url abstract citation_count sort_order'],
-  ['Academic employment','employment','title institution start_date end_date is_current description sort_order'],
   ['Education','education','degree institution field start_year end_year description sort_order'],
-  ...Object.entries({research:'Research interests',projects:'Projects & grants',teaching:'Teaching',supervision:'Supervision',awards:'Awards',service:'Professional service',skills:'Skills',certifications:'Certifications'}).map(([key,label])=>[label,'cv_items','title organization item_date description url sort_order',key])
+  ['Academic employment','employment','title institution start_date end_date is_current description sort_order'],
+  ...Object.entries({skills:'Skills',research:'Research interests',teaching:'Teaching',certifications:'Specialization Certifications',supervision:'Research Supervision',awards:'Awards and Recognition',projects:'Funded Grants',service:'Professional service'}).map(([key,label])=>[label,'cv_items','title organization item_date description url sort_order'+(key==='supervision'?' degree_level':''),key]),
+  ['Publications','publications','title authors venue publication_year volume issue pages publication_type doi url abstract citation_count ranking sort_order'],
 ].map(([label,table,fields,section])=>({label,table,fields:fields.split(' '),section,id:section||table}));
 
 export function el(tag, content) {

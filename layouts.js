@@ -1,0 +1,45 @@
+import {sections,rows} from './cv.js';
+import {presentation} from './presentation.js';
+
+export const pages=sections.filter(s=>s.id!=='research').map(s=>s.id==='skills'?{...s,label:'Skills and Research interests'}:s);
+export const portrait=value=>/^https?:\/\//i.test(value||'') || /^data:image\/(jpeg|png);base64,/i.test(value||'');
+export function level(row){
+  if(row.degree_level)return row.degree_level;
+  const match=/^9473aaaa-918d-467d-9822-(\d+)$/.exec(row.id||'');
+  const n=match?Number(match[1]):0;
+  return n>=48&&n<=52?'MS':n>=53&&n<=62?'PhD':'Unclassified';
+}
+function authorList(value=''){
+  if(!value.includes(';'))return value.trim();
+  const names=value.split(';').map(s=>s.trim()).filter(Boolean).map(name=>{
+    const [surname,given]=name.split(/,\s*/);
+    if(!given)return name;
+    const initials=given.split(/[\s.-]+/).filter(Boolean).map(s=>s[0].toUpperCase()+'.').join(' ');
+    return surname+', '+initials;
+  });
+  return names.length>1?names.slice(0,-1).join(', ')+(names.length>2?', & ':' & ')+names.at(-1):names[0]||'';
+}
+export function citation(r){
+  const venue=[r.venue,[r.volume,r.issue?'('+r.issue+')':''].filter(Boolean).join(''),r.pages].filter(Boolean).join(', ');
+  const sentence=s=>s&&!/[.!?]$/.test(s)?s+'.':s;
+  const link=r.doi?(r.doi.startsWith('http')?r.doi:'https://doi.org/'+r.doi):r.url;
+  return {lead:[authorList(r.authors||''),'('+(r.publication_year||'n.d.')+').',sentence(r.title)].filter(Boolean).join(' '),venue:sentence(venue),url:/^https?:\/\//i.test(link||'')?link:'',rank:r.ranking?'['+r.ranking.trim().replace(/^\[|\]$/g,'')+']':''};
+}
+function blocks(s,records){
+  if(s.id==='publications'){
+    const years=[...new Set(records.map(r=>r.publication_year))].sort((a,b)=>(b||0)-(a||0));
+    return years.map(year=>({kind:'citations',label:String(year||'Undated'),items:records.filter(r=>r.publication_year===year).map(citation)}));
+  }
+  if(s.id==='supervision'){
+    return ['MS','PhD','Unclassified'].map(degree=>({kind:'table',label:degree+' students',headers:['Student','Institution and thesis details','Role'],items:records.filter(r=>level(r)===degree).map(r=>{
+      const [details,...role]=(r.description||'').split(' · ');
+      return [r.title,[r.organization,r.item_date,details,r.url].filter(Boolean).join('\n'),role.join(' · ')];
+    })})).filter(b=>b.items.length);
+  }
+  const kind=['teaching','service','employment','skills','research'].includes(s.id)?'list':'cards';
+  return [{kind,label:['skills','research'].includes(s.id)?s.label:'',items:records.map(r=>({...presentation(s,r),photo:s.id==='profile'&&portrait(r.photo_url)?r.photo_url:null}))}];
+}
+export async function loadPage(page){
+  const sources=page.id==='skills'?sections.filter(s=>['skills','research'].includes(s.id)):[page];
+  return (await Promise.all(sources.map(async s=>blocks(s,(await rows(s)).filter(r=>r.is_published))))).flat().filter(b=>b.items.length);
+}

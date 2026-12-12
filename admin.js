@@ -1,4 +1,5 @@
 import {db,sections,el,rows} from './cv.js';
+import {level} from './layouts.js';
 const $ = id => document.getElementById(id);
 const login=$('login'), editor=$('editor'), form=$('fields'), status=$('status');
 const section=$('section'), record=$('record');
@@ -14,9 +15,30 @@ function draw(){
     input.name=key;
     if(input.tagName==='INPUT') input.type=key==='is_current'?'checkbox':/year|count|sort_order/.test(key)?'number':key.endsWith('_date')&&key!=='item_date'?'date':key.endsWith('url')?'url':key==='email'?'email':'text';
     input.required=['full_name','institution','degree','title'].includes(key);
+    if(key==='photo_url')input.type='text';
     if(input.type==='checkbox') input.checked=!!row?.[key];
     else input.value=row?.[key]??(key==='sort_order'?Math.max(0,...records.map(r=>r.sort_order))+1:'');
-    label.append(input);form.append(label);
+    if(key==='degree_level'){
+      const select=el('select');select.name=key;
+      ['', 'MS','PhD'].forEach(v=>select.add(new Option(v||'Choose degree level',v)));
+      select.value=row?level(row):'';label.textContent='Student degree level';label.append(select);
+    }else label.append(input);
+    form.append(label);
+    if(key==='photo_url'){
+      const upload=el('input');upload.type='file';upload.accept='image/jpeg,image/png,image/webp';
+      const holder=el('label','Upload profile portrait');holder.append(upload);form.append(holder);
+      upload.onchange=async()=>{
+        const file=upload.files[0];if(!file)return;
+        form.inert=true;
+        try{
+          const bitmap=await createImageBitmap(file);
+          const scale=Math.min(1,480/Math.max(bitmap.width,bitmap.height));
+          const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+          const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
+          input.value=canvas.toDataURL('image/jpeg',0.85);status.textContent='Portrait ready. Save changes to apply it.';
+        }catch{status.textContent='Could not open this image. Choose a JPEG, PNG or WebP file.'}finally{form.inert=false}
+      };
+    }
   }
   {
     const label=el('label','Published');const input=el('input');
@@ -47,6 +69,9 @@ async function save(remove=false){
     if(input.name)values[input.name]=input.type==='checkbox'?input.checked:input.type==='number'&&input.value!==''?Number(input.value):input.value.trim()||null;
   }
   if(c.section)values.section=c.section;
+  for(const key of ['volume','issue','pages','ranking','degree_level']){
+    if(values[key]===null && !records.some(r=>key in r))delete values[key];
+  }
   const table=db.from(c.table);
   editor.inert=true;
   try{
