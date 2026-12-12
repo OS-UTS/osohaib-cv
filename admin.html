@@ -1,5 +1,18 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CV editor · Osama Sohaib</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="editor.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CV editor · Osama Sohaib</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="editor.css">
+<script type="importmap">{"imports":{"./cv.js":"./cv.js?v=cv-admin-tools1","./layouts.js":"./layouts.js?v=cv-admin-tools1","./presentation.js":"./presentation.js?v=cv-admin-tools1","./references.js":"./references.js?v=cv-admin-tools1","./word-runs.js":"./word-runs.js?v=cv-admin-tools1","./download.js":"./download.js?v=cv-admin-tools1"}}</script></head>
 <body><aside class="sidebar"><div class="brand-mark">OS</div><h1>CV editor</h1><a href="index.html">View public CV →</a></aside><main class="section-block"><h2>Academic CV editor</h2>
 <form id="login"><label>Email<input name="email" type="email" required autocomplete="username"></label><label>Password<input name="password" type="password" required autocomplete="current-password"></label><button>Sign in</button></form>
-<p role="status" id="status"></p><div hidden id="editor"><button id="logout">Sign out</button><label>CV section<select id="section"></select></label><label>Record<select id="record"></select></label><form id="fields"></form></div><a href="index.html">Back to public CV</a></main><script type="module" src="admin.js"></script></body></html>
+<p role="status" id="status"></p><div hidden id="editor">
+<button id="logout">Sign out</button>
+<button id="word" type="button">Download current CV · Word</button>
+<details><summary>Update Google Scholar metrics</summary>
+<button type="button" id="refresh-scholar">Refresh from Scholar and publish</button>
+<p>Open the <a href="https://scholar.google.com/citations?user=PB7c9SwAAAAJ&amp;hl=en" target="_blank" rel="noopener">Scholar profile</a> and enter the values from its All column.</p>
+<form id="metrics"><label>All-time citations<input name="citations" type="number" min="0" max="2147483647" required></label>
+<label>h-index<input name="h" type="number" min="0" max="2147483647" required></label>
+<label>i10-index<input name="i10" type="number" min="0" max="2147483647" required></label>
+<label>Snapshot date<input type="date" required name="day"></label><button>Publish metrics</button></form></details>
+<details><summary>Add a CV section</summary><form id="add-section"><label>Section name<input name="label" required maxlength="80"></label>
+<button>Create section</button></form></details>
+<label>CV section<select id="section"></select></label><label>Record<select id="record"></select></label><form id="fields"></form></div><a href="index.html">Back to public CV</a></main><script type="module" src="admin.js?v=admin-tools1"></script></body></html>

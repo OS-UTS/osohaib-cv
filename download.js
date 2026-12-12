@@ -1,4 +1,4 @@
-import {pages,loadPage,scholarUrl,scholarSnapshot} from './layouts.js';
+import {getPages,loadPage,scholarUrl,getScholarSnapshot} from './layouts.js';
 
 function script(src){
   return new Promise((resolve,reject)=>{
@@ -34,6 +34,7 @@ function render(block){
 export async function download(){
   if(!window.pdfMake)await script('https://cdn.jsdelivr.net/npm/pdfmake@0.2.18/build/pdfmake.min.js');
   if(!window.pdfMake.vfs)await script('https://cdn.jsdelivr.net/npm/pdfmake@0.2.18/build/vfs_fonts.js');
+  const [pages,scholarSnapshot]=await Promise.all([getPages(),getScholarSnapshot()]);
   const groups=await Promise.all(pages.map(loadPage));
   const content=[{text:'Dr. Osama Sohaib',fontSize:26,bold:true,color:navy},{text:'Curriculum vitae',color:teal}];
   pages.forEach((page,i)=>{

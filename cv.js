@@ -9,6 +9,15 @@ export const sections = [
   ['Publications','publications','title authors venue publication_year volume issue pages publication_type doi url abstract citation_count ranking sort_order'],
 ].map(([label,table,fields,section])=>({label,table,fields:fields.split(' '),section,id:section||table}));
 
+export async function customSections(){
+  const {data,error}=await db.from('cv_items').select('id,title').eq('section','section_definition').eq('is_published',true).order('sort_order').order('title');
+  if(error)throw error;
+  return data.map(row=>{
+    const id='custom_'+row.id;
+    return {id,section:id,label:row.title,table:'cv_items',fields:['title','organization','item_date','description','url','sort_order']};
+  });
+}
+
 export function el(tag, content) {
   const node = document.createElement(tag);
   if(content != null) node.textContent = content;

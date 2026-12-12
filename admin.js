@@ -1,11 +1,73 @@
-import {db,sections,el,rows} from './cv.js';
-import {level} from './layouts.js';
+import {db,sections,el,rows,customSections} from './cv.js';
+import {level,getScholarSnapshot} from './layouts.js';
 const $ = id => document.getElementById(id);
 const login=$('login'), editor=$('editor'), form=$('fields'), status=$('status');
 const section=$('section'), record=$('record');
 let records=[], version=0;
-const config=()=>sections[section.selectedIndex];
-sections.forEach(s=>section.add(new Option(s.label,s.id)));
+let catalog=[...sections];
+const config=()=>catalog[section.selectedIndex];
+async function refreshCatalog(selected){
+  catalog=[...sections,...await customSections()];
+  section.replaceChildren(...catalog.map(s=>new Option(s.label,s.id)));
+  if(selected)section.value=selected;
+}
+async function initialize(){
+  editor.inert=true;
+  try{
+    await refreshCatalog();
+    await load();
+    const snapshot=await getScholarSnapshot();
+    for(const [key,value] of Object.entries(snapshot.values))$('metrics').elements[key].value=value;
+    $('metrics').elements.day.value=snapshot.day;
+  }catch(e){status.textContent=e.message}finally{editor.inert=false}
+}
+function explain(error){
+  if(['23514','PGRST204','42703'].includes(error.code))return 'Run supabase/admin-tools.sql in Supabase SQL Editor once, then try again.';
+  if(error.code==='23505')return 'A section with that name already exists.';
+  return error.message;
+}
+$('refresh-scholar').onclick=async()=>{
+  editor.inert=true;status.textContent='Reading the public Google Scholar profile…';
+  try{
+    const {data,error}=await db.rpc('refresh_cv_scholar');
+    if(error)throw error;
+    for(const key of ['citations','h','i10','day'])$('metrics').elements[key].value=data[key];
+    status.textContent='Latest Scholar metrics published.';
+  }catch(e){status.textContent=e.code==='PGRST202'?'Run supabase/admin-tools.sql in Supabase SQL Editor to enable refresh.':'Could not refresh Scholar. Enter the All values below to publish manually.'}
+  finally{editor.inert=false}
+};
+$('metrics').onsubmit=async event=>{
+  event.preventDefault();
+  const metricsForm=event.currentTarget;
+  const values=Object.fromEntries(['citations','h','i10'].map(key=>[key,Number(metricsForm.elements[key].value)]));
+  editor.inert=true;
+  try{
+    const {error}=await db.from('cv_items').upsert({id:'f10cba9c-7454-4e11-8db3-0af7bf2236a8',section:'scholar_metrics',
+      title:'Google Scholar',metrics:values,item_date:metricsForm.elements.day.value,is_published:true}).select('id').single();
+    if(error)throw error;
+    status.textContent='Metrics published to Publications, PDF and Word.';
+  }catch(e){status.textContent=explain(e)}finally{editor.inert=false}
+};
+$('add-section').onsubmit=async event=>{
+  event.preventDefault();
+  const name=event.currentTarget.elements.label.value.trim();
+  if(!name||catalog.some(s=>s.label.toLowerCase()===name.toLowerCase())||name.toLowerCase()==='skills and research interests'){
+    status.textContent='Choose a unique section name.';return;
+  }
+  editor.inert=true;
+  try{
+    const {data,error}=await db.from('cv_items').insert({section:'section_definition',title:name,is_published:true,
+      sort_order:catalog.filter(s=>s.id.startsWith('custom_')).length+1}).select('id').single();
+    if(error)throw error;
+    await refreshCatalog('custom_'+data.id);await load();
+    $('add-section').reset();status.textContent=name+' created. Add your first record below.';
+  }catch(e){status.textContent=explain(e)}finally{editor.inert=false}
+};
+$('word').onclick=async event=>{
+  const button=event.currentTarget;button.disabled=true;status.textContent='Preparing Word document…';
+  try{const {downloadWord}=await import('./word-export.js');await downloadWord();status.textContent='Word CV downloaded.'}
+  catch(e){status.textContent='Word download failed: '+e.message}finally{button.disabled=false}
+};
 function draw(){
   form.replaceChildren();
   const row=records.find(r=>r.id===record.value);
@@ -91,6 +153,6 @@ login.onsubmit=async e=>{
 $('logout').onclick=async()=>{const {error}=await db.auth.signOut();status.textContent=error?.message||''};
 db.auth.onAuthStateChange((_event,session)=>{
   login.hidden=!!session;editor.hidden=!session;
-  if(session && !form.childElementCount)setTimeout(()=>load(),0);
+  if(session && !form.childElementCount)setTimeout(initialize,0);
   if(!session){version++;records=[];form.replaceChildren()}
 });

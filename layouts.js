@@ -1,12 +1,23 @@
-import {sections,rows} from './cv.js';
+import {db,sections,rows,customSections} from './cv.js';
 import {presentation} from './presentation.js';
 import {references} from './references.js';
 import {wordRuns} from './word-runs.js';
 
 export const scholarUrl='https://scholar.google.com/citations?user=PB7c9SwAAAAJ&hl=en';
-export const scholarSnapshot={metrics:'3,247 citations · h-index 29 · i10-index 63',date:'All-time metrics · Scholar snapshot, 12 December 2026'};
+export const defaultMetrics={citations:3247,h:29,i10:63};
+export async function getScholarSnapshot(){
+  const {data,error}=await db.from('cv_items').select('*').eq('section','scholar_metrics').eq('is_published',true).maybeSingle();
+  if(error)throw error;
+  const values=data?.metrics??defaultMetrics;
+  const day=data?.item_date??'2026-12-12';
+  const date=new Date(day+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+  return {values,day,metrics:values.citations.toLocaleString('en-US')+' citations · h-index '+values.h+' · i10-index '+values.i10,date:'All-time metrics · Scholar snapshot, '+date};
+}
 
-export const pages=sections.filter(s=>s.id!=='research').map(s=>s.id==='skills'?{...s,label:'Skills and Research interests'}:s);
+export async function getPages(){
+  const builtin=sections.filter(s=>s.id!=='research').map(s=>s.id==='skills'?{...s,label:'Skills and Research interests'}:s);
+  return [...builtin,...await customSections()];
+}
 export const portrait=value=>/^https?:\/\//i.test(value||'') || /^data:image\/(jpeg|png);base64,/i.test(value||'');
 export function level(row){
   if(row.degree_level)return row.degree_level;

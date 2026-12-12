@@ -1,8 +1,10 @@
 import {el} from './cv.js';
-import {pages,loadPage,scholarUrl,scholarSnapshot} from './layouts.js';
+import {getPages,loadPage,scholarUrl,getScholarSnapshot} from './layouts.js';
 const content=document.querySelector('#content');
 const nav=document.querySelector('nav');
 const requested=new URLSearchParams(location.search).get('section') || location.hash.slice(1);
+const pages=await getPages().catch(()=>{content.textContent='Unable to load navigation. Please refresh.';return []});
+if(!pages.length)throw new Error('CV navigation unavailable');
 const current=pages.find(c=>c.id===(requested==='research'?'skills':requested))||pages[0];
 for(const section of pages){
   const link=el('a',section.label);link.href='index.html?section='+section.id;
@@ -59,6 +61,7 @@ async function show(){
   content.replaceChildren(el('h1',current.label));
   if(!groups.length)content.append(el('p','No published records yet.'));
   if(current.id==='publications'){
+    const scholarSnapshot=await getScholarSnapshot();
     const summary=el('div');summary.className='scholar-summary';
     summary.append(link(scholarUrl,'Google Scholar profile ↗'),el('p',scholarSnapshot.metrics),el('small',scholarSnapshot.date));
     content.append(summary);
